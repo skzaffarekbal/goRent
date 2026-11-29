@@ -76,3 +76,24 @@ query MyBookings($page: Int, $query: String) {
     }
   }
 }`;
+
+export const GET_DASHBOARD_STATS = gql`
+query GetDashboardStats($startDate: String!, $endDate: String!) {
+  getDashboardStats(startDate: $startDate, endDate: $endDate) {
+    sales {
+      date
+      sales
+      bookings
+    }
+    totalSales
+    totalBookings
+    totalPaidCash
+    totalPaidCashBookings
+    totalPaidCard
+    totalPaidCardBookings
+    totalCancelledAmount
+    totalCancelledBookings
+    totalPendingAmount
+    totalPendingBookings
+  }
+}`;

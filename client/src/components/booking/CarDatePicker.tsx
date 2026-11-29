@@ -13,19 +13,24 @@ interface Props extends React.HTMLAttributes<HTMLDivElement> {
   dates?: DateRange | undefined;
   onDateChange?: (dates: DateRange | undefined) => void;
   disableDates?: string[];
+  disabledBefore?: boolean;
 }
 
-export function CarDatePicker({ className, dates, disableDates, onDateChange }: Props) {
+export function CarDatePicker({
+  className,
+  dates,
+  disableDates,
+  onDateChange,
+  disabledBefore = true,
+}: Props) {
   const [searchParams] = useSearchParams();
-  const startDate = searchParams.get('startDate');
-  const endDate = searchParams.get('endDate');
+  const startDate = searchParams.get('startDate') || dates?.from;
+  const endDate = searchParams.get('endDate') || dates?.to;
 
   const [date, setDate] = React.useState<DateRange | undefined>({
     from: startDate ? new Date(startDate) : undefined,
     to: endDate ? new Date(endDate) : undefined,
   });
-
-  console.log({ dates, disableDates });
 
   const handleDateChange = (newDates: DateRange | undefined) => {
     setDate(newDates);
@@ -64,7 +69,7 @@ export function CarDatePicker({ className, dates, disableDates, onDateChange }: 
             selected={date}
             onSelect={handleDateChange}
             numberOfMonths={2}
-            disabled={[...parseDisableDates, { before: new Date() }]}
+            disabled={[...parseDisableDates, ...(disabledBefore ? [{ before: new Date() }] : [])]}
           />
         </PopoverContent>
       </Popover>
