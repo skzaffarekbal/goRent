@@ -148,3 +148,9 @@ export const buildQueryString = (queries: Record<string, unknown>) => {
     .map(([key, value]) => formatQueryParam(key, String(value)))
     .join('&');
 };
+
+export const formatAmountWithCommas = (amount: number) => {
+  return amount
+    ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount)
+    : '$0';
+};
