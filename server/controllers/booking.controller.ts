@@ -97,3 +97,183 @@ export const myBookings = catchAsyncErrors(async (page: number, filters: any, qu
     pagination: { resPerPage, totalCount },
   };
 });
+
+const getSalesData = async (startDate: Date, endDate: Date) => {
+  const salesData = await Booking.aggregate([
+    {
+      // Stage 1: Filter Results
+      $match: {
+        createdAt: {
+          $gte: new Date(startDate),
+          $lte: new Date(endDate),
+        },
+      },
+    },
+    {
+      // Stage 2: Filter Results
+      $facet: {
+        salesData: [
+          // Case-1: Group by date and get total sales & booking
+          {
+            $group: {
+              _id: {
+                date: {
+                  $dateToString: {
+                    format: '%Y-%m-%d',
+                    date: '$createdAt',
+                  },
+                },
+                totalSales: {
+                  $sum: '$amount.total',
+                },
+                numOfBookings: {
+                  $sum: 1,
+                },
+                // add conditions for different statuses
+              },
+            },
+          },
+        ],
+        pendingCashData: [
+          {
+            $match: { 'paymentInfo.status': 'pending' },
+          },
+          {
+            $group: {
+              _id: null,
+              totalPendingCash: {
+                $sum: '$amount.total',
+              },
+              totalPendingCashCount: { $sum: 1 },
+            },
+          },
+        ],
+        cancelledCashData: [
+          {
+            $match: { 'paymentInfo.status': 'cancelled' },
+          },
+          {
+            $group: {
+              _id: null,
+              totalCancelledCash: {
+                $sum: '$amount.total',
+              },
+              totalCancelledCashCount: { $sum: 1 },
+            },
+          },
+        ],
+        paidCashData: [
+          {
+            $match: { 'paymentInfo.status': 'paid', 'paymentInfo.method': 'cash' },
+          },
+          {
+            $group: {
+              _id: null,
+              totalPaidCash: {
+                $sum: '$amount.total',
+              },
+              totalPaidCashCount: { $sum: 1 },
+            },
+          },
+        ],
+      },
+    },
+  ]);
+
+  const {
+    salesData: salesDataResult = [],
+    pendingCashData: pendingCashResult = [],
+    cancelledCashData: cancelledCashResult = [],
+    paidCashData: paidCashResult = [],
+  } = salesData[0];
+
+  const salesMap = new Map();
+  let totalSales = 0;
+  let totalBookings = 0;
+
+  salesDataResult.forEach((data: any) => {
+    const date = data?._id?.date;
+    const sales = data?._id?.totalSales || 0;
+    const bookings = data?._id?.numOfBookings || 0;
+
+    if (salesMap.has(date)) {
+      const existingData = salesMap.get(date);
+      salesMap.set(date, {
+        sales: existingData.sales + sales,
+        bookings: existingData.bookings + bookings,
+      });
+    } else salesMap.set(date, { sales, bookings });
+    totalSales += sales;
+    totalBookings += bookings;
+  });
+
+  let currentDate = new Date(startDate);
+  const finalSalesData = [];
+  while (currentDate <= endDate) {
+    const date = currentDate.toISOString().split('T')[0];
+    const data = salesMap.get(date);
+    finalSalesData.push({
+      date,
+      sales: data?.sales || 0,
+      bookings: data?.bookings || 0,
+    });
+    currentDate.setDate(currentDate.getDate() + 1);
+  }
+
+  const { totalPaidCash = 0, totalPaidCashCount: totalPaidBookings = 0 } = paidCashResult[0] || {};
+  const {
+    totalCancelledCash: totalCancelledAmount = 0,
+    totalCancelledCashCount: totalCancelledBookings = 0,
+  } = cancelledCashResult[0] || {};
+  const {
+    totalPendingCash: totalPendingAmount = 0,
+    totalPendingCashCount: totalPendingBookings = 0,
+  } = pendingCashResult[0] || {};
+
+  return {
+    salesData: finalSalesData,
+    totalSales,
+    totalBookings,
+    totalPaidCash,
+    totalPaidBookings,
+    totalCancelledAmount,
+    totalCancelledBookings,
+    totalPendingAmount,
+    totalPendingBookings,
+  };
+};
+
+export const getDashboardStats = catchAsyncErrors(async (startDate: Date, endDate: Date) => {
+  // startDate = new Date(startDate);
+  // endDate = new Date(endDate);
+
+  startDate = new Date('2026-10-25');
+  endDate = new Date('2026-11-29');
+
+  startDate.setUTCHours(0, 0, 0, 0);
+  endDate.setUTCHours(23, 59, 59, 999);
+
+  const {
+    salesData,
+    totalSales,
+    totalBookings,
+    totalPaidCash,
+    totalPaidBookings,
+    totalCancelledAmount,
+    totalCancelledBookings,
+    totalPendingAmount,
+    totalPendingBookings,
+  } = await getSalesData(startDate, endDate);
+
+  return {
+    sales: salesData,
+    totalSales,
+    totalBookings,
+    totalPaidCash,
+    totalPaidBookings,
+    totalCancelledAmount,
+    totalCancelledBookings,
+    totalPendingAmount,
+    totalPendingBookings,
+  };
+});

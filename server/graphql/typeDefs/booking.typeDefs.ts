@@ -44,6 +44,24 @@ export const bookingTypeDefs = gql`
     pagination: Pagination
   }
 
+  type SalesData {
+    date: String
+    sales: Float
+    bookings: Int
+  }
+
+  type DashBoardStats {
+    sales: [SalesData]
+    totalSales: Float
+    totalBookings: Int
+    totalPaidCash: Float
+    totalPaidBookings: Int
+    totalCancelledAmount: Float
+    totalCancelledBookings: Int
+    totalPendingAmount: Float
+    totalPendingBookings: Int
+  }
+
   input CustomerInput {
     name: String!
     phone: String!
@@ -82,6 +100,7 @@ export const bookingTypeDefs = gql`
     getBookingById(bookingId: String!): Booking!
     getCarBookedDates(carId: String!): [String]!
     myBookings(page: Int, query: String): CurrentUserBookings
+    getDashboardStats(startDate: String, endDate: String): DashBoardStats
   }
 
   type Mutation {

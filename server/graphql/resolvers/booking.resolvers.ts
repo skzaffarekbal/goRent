@@ -3,6 +3,7 @@ import {
   createBooking,
   getBookingById,
   getCarBookedDates,
+  getDashboardStats,
   myBookings,
   updateBooking,
 } from '../../controllers/booking.controller';
@@ -21,6 +22,8 @@ export const bookingResolvers = {
       const filters = { user: user.id };
       return myBookings(page, filters, query);
     },
+    getDashboardStats: (_: any, { startDate, endDate }: { startDate: Date; endDate: Date }) =>
+      getDashboardStats(startDate, endDate),
   },
   Mutation: {
     createBooking: (
