@@ -9,6 +9,7 @@ import { CarDatePicker } from '@/components/booking/CarDatePicker';
 import { useQuery } from '@apollo/client/react';
 import { GET_DASHBOARD_STATS } from '@/graphql/queries/booking.queries';
 import { adjustDateToLocalTimeZone, errorToast, formatAmountWithCommas } from '@/utils/helpers';
+import { DashboardSalesChart } from './DashboardSalesChart';
 
 type DashboardStats = {
   sales: {
@@ -176,6 +177,7 @@ const Dashboard = () => {
           <DropdownMenuSeparator />
 
           {/* Dashboard Chart */}
+          <DashboardSalesChart data={stats?.sales || []} dates={dates} />
         </main>
       </div>
     </AdminLayout>
