@@ -55,7 +55,9 @@ export const bookingTypeDefs = gql`
     totalSales: Float
     totalBookings: Int
     totalPaidCash: Float
-    totalPaidBookings: Int
+    totalPaidCashBookings: Int
+    totalPaidCard: Float
+    totalPaidCardBookings: Int
     totalCancelledAmount: Float
     totalCancelledBookings: Int
     totalPendingAmount: Float

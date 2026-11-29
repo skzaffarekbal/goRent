@@ -176,6 +176,20 @@ const getSalesData = async (startDate: Date, endDate: Date) => {
             },
           },
         ],
+        paidCardData: [
+          {
+            $match: { 'paymentInfo.status': 'paid', 'paymentInfo.method': 'card' },
+          },
+          {
+            $group: {
+              _id: null,
+              totalPaidCard: {
+                $sum: '$amount.total',
+              },
+              totalPaidCardCount: { $sum: 1 },
+            },
+          },
+        ],
       },
     },
   ]);
@@ -185,6 +199,7 @@ const getSalesData = async (startDate: Date, endDate: Date) => {
     pendingCashData: pendingCashResult = [],
     cancelledCashData: cancelledCashResult = [],
     paidCashData: paidCashResult = [],
+    paidCardData: paidCardResult = [],
   } = salesData[0];
 
   const salesMap = new Map();
@@ -220,7 +235,10 @@ const getSalesData = async (startDate: Date, endDate: Date) => {
     currentDate.setDate(currentDate.getDate() + 1);
   }
 
-  const { totalPaidCash = 0, totalPaidCashCount: totalPaidBookings = 0 } = paidCashResult[0] || {};
+  const { totalPaidCash = 0, totalPaidCashCount: totalPaidCashBookings = 0 } =
+    paidCashResult[0] || {};
+  const { totalPaidCard = 0, totalPaidCardCount: totalPaidCardBookings = 0 } =
+    paidCardResult[0] || {};
   const {
     totalCancelledCash: totalCancelledAmount = 0,
     totalCancelledCashCount: totalCancelledBookings = 0,
@@ -235,7 +253,9 @@ const getSalesData = async (startDate: Date, endDate: Date) => {
     totalSales,
     totalBookings,
     totalPaidCash,
-    totalPaidBookings,
+    totalPaidCashBookings,
+    totalPaidCard,
+    totalPaidCardBookings,
     totalCancelledAmount,
     totalCancelledBookings,
     totalPendingAmount,
@@ -244,11 +264,8 @@ const getSalesData = async (startDate: Date, endDate: Date) => {
 };
 
 export const getDashboardStats = catchAsyncErrors(async (startDate: Date, endDate: Date) => {
-  // startDate = new Date(startDate);
-  // endDate = new Date(endDate);
-
-  startDate = new Date('2026-10-25');
-  endDate = new Date('2026-11-29');
+  startDate = new Date(startDate);
+  endDate = new Date(endDate);
 
   startDate.setUTCHours(0, 0, 0, 0);
   endDate.setUTCHours(23, 59, 59, 999);
@@ -258,7 +275,9 @@ export const getDashboardStats = catchAsyncErrors(async (startDate: Date, endDat
     totalSales,
     totalBookings,
     totalPaidCash,
-    totalPaidBookings,
+    totalPaidCashBookings,
+    totalPaidCard,
+    totalPaidCardBookings,
     totalCancelledAmount,
     totalCancelledBookings,
     totalPendingAmount,
@@ -270,7 +289,9 @@ export const getDashboardStats = catchAsyncErrors(async (startDate: Date, endDat
     totalSales,
     totalBookings,
     totalPaidCash,
-    totalPaidBookings,
+    totalPaidCashBookings,
+    totalPaidCard,
+    totalPaidCardBookings,
     totalCancelledAmount,
     totalCancelledBookings,
     totalPendingAmount,
