@@ -123,13 +123,12 @@ const getSalesData = async (startDate: Date, endDate: Date) => {
                     date: '$createdAt',
                   },
                 },
-                totalSales: {
-                  $sum: '$amount.total',
-                },
-                numOfBookings: {
-                  $sum: 1,
-                },
-                // add conditions for different statuses
+              },
+              totalSales: {
+                $sum: '$amount.total',
+              },
+              numOfBookings: {
+                $sum: 1,
               },
             },
           },
@@ -208,16 +207,10 @@ const getSalesData = async (startDate: Date, endDate: Date) => {
 
   salesDataResult.forEach((data: any) => {
     const date = data?._id?.date;
-    const sales = data?._id?.totalSales || 0;
-    const bookings = data?._id?.numOfBookings || 0;
+    const sales = data?.totalSales || 0;
+    const bookings = data?.numOfBookings || 0;
 
-    if (salesMap.has(date)) {
-      const existingData = salesMap.get(date);
-      salesMap.set(date, {
-        sales: existingData.sales + sales,
-        bookings: existingData.bookings + bookings,
-      });
-    } else salesMap.set(date, { sales, bookings });
+    salesMap.set(date, { sales, bookings });
     totalSales += sales;
     totalBookings += bookings;
   });
