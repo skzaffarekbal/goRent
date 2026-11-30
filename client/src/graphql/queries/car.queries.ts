@@ -22,6 +22,8 @@ query GetAllCars($filters: CarFilters, $page: Int, $query: String, $location: St
       location {
         coordinates
       }
+      createdAt
+      updatedAt
     }
     pagination {
       resPerPage

@@ -16,6 +16,7 @@ import PaymentMethod from './components/payment/PaymentMethod';
 import MyBookings from './components/booking/MyBookings';
 import Invoice from './components/Invoice/Invoice';
 import Search from './components/search/Search';
+import ListCars from './components/admin/car/ListCars';
 
 function App() {
   return (
@@ -72,6 +73,15 @@ function App() {
           element={
             <ProtectedRoute requiredRoles={['admin']}>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path='/admin/cars'
+          element={
+            <ProtectedRoute requiredRoles={['admin']}>
+              <ListCars />
             </ProtectedRoute>
           }
         />
