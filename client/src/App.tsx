@@ -17,6 +17,7 @@ import MyBookings from './components/booking/MyBookings';
 import Invoice from './components/Invoice/Invoice';
 import Search from './components/search/Search';
 import ListCars from './components/admin/car/ListCars';
+import NewCar from './components/admin/car/NewCar';
 
 function App() {
   return (
@@ -82,6 +83,15 @@ function App() {
           element={
             <ProtectedRoute requiredRoles={['admin']}>
               <ListCars />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path='/admin/cars/new'
+          element={
+            <ProtectedRoute requiredRoles={['admin']}>
+              <NewCar />
             </ProtectedRoute>
           }
         />
