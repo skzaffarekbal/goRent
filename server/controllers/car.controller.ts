@@ -2,6 +2,7 @@ import catchAsyncErrors from '../middlewares/catchAsyncErrors';
 import Car from '../models/car.model';
 import { CarFilters, CarInput, DateFilters } from '../types/car.types';
 import APIFilters from '../utils/apiFilters';
+import { deleteImageFromCloudinary, uploadMultipleImage } from '../utils/cloudinary';
 import { NotFoundError } from '../utils/errorHandler';
 
 export const getAllCars = catchAsyncErrors(
@@ -36,8 +37,24 @@ export const getAllCars = catchAsyncErrors(
 );
 
 export const createCar = catchAsyncErrors(async (carInput: CarInput) => {
-  const newCar = await Car.create(carInput);
-  return newCar;
+  let uploadedImagesUrls: { url: string; public_id: string }[] = [];
+  try {
+    if (carInput.images && carInput.images.length > 0) {
+      uploadedImagesUrls = await uploadMultipleImage(carInput.images, 'goRent/cars');
+    }
+
+    const newCar = await Car.create({ ...carInput, images: uploadedImagesUrls });
+    return newCar;
+  } catch (error) {
+    if (uploadedImagesUrls.length > 0) {
+      const deletePromises = uploadedImagesUrls.map((img) => {
+        return deleteImageFromCloudinary(img.public_id);
+      });
+      await Promise.all(deletePromises);
+    }
+    console.log(error);
+    throw error;
+  }
 });
 
 export const getCarById = catchAsyncErrors(async (carId: string) => {
