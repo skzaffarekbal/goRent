@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Sheet,
   SheetTrigger,
@@ -25,10 +25,11 @@ import type { IUser } from '@gorent/shared';
 import { Skeleton } from '../ui/skeleton';
 import UserMobileMenu from '../mobile-menu/UserMobileMenu';
 import { getUserNameInitials } from '@/utils/helpers';
-// import AdminMobileMenu from '../mobile-menu/AdminMobileMenu';
+import AdminMobileMenu from '../mobile-menu/AdminMobileMenu';
 
 const Header = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { data, error, loading } = useQuery<{ me: IUser }>(CURRENT_USER);
 
   useEffect(() => {
@@ -132,10 +133,14 @@ const Header = () => {
                 </>
               )}
             </div>
-            {/* <AdminMobileMenu /> */}
+
             {currentUser && (
               <>
-                <UserMobileMenu isAdmin={currentUser?.role.includes('admin')} />
+                {location.pathname.includes('/admin') ? (
+                  <AdminMobileMenu />
+                ) : (
+                  <UserMobileMenu isAdmin={currentUser?.role.includes('admin')} />
+                )}
                 <DropdownMenuSeparator />
                 <Link
                   to='#'
