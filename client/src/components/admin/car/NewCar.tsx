@@ -2,7 +2,7 @@ import AdminLayout from '../AdminLayout';
 import { ChevronLeft, Upload, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -110,12 +110,16 @@ const NewCar = () => {
             <div className='mx-auto grid max-w-236 flex-1 auto-rows-max gap-4'>
               <form id='form-new-car' onSubmit={form.handleSubmit(handleSubmit)}>
                 <div className='flex items-center gap-4'>
-                  <Link to={'/admin/cars'}>
-                    <Button variant='outline' size='icon' className='h-7 w-7'>
-                      <ChevronLeft className='h-4 w-4' />
-                      <span className='sr-only'>Back</span>
-                    </Button>
-                  </Link>
+                  <Button
+                    type='button'
+                    variant='outline'
+                    size='icon'
+                    className='h-7 w-7'
+                    onClick={() => navigate(-1)}
+                  >
+                    <ChevronLeft className='h-4 w-4' />
+                    <span className='sr-only'>Back</span>
+                  </Button>
                   <h1 className='flex-1 shrink-0 whitespace-nowrap text-xl font-semibold tracking-tight sm:grow-0'>
                     Add a New Car
                   </h1>
