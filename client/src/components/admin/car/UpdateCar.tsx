@@ -22,7 +22,7 @@ import {
   type ICar,
 } from '@gorent/shared';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { UPDATE_CAR_MUTATION } from '@/graphql/mutations/car.mutation';
+import { DELETE_CAR_IMAGE_MUTATION, UPDATE_CAR_MUTATION } from '@/graphql/mutations/car.mutation';
 import { toast } from 'sonner';
 import { GET_ALL_CARS, GET_CAR_BY_ID } from '@/graphql/queries/car.queries';
 import { errorWrapper } from '@/utils/helpers';
@@ -64,6 +64,16 @@ const UpdateCar = () => {
       setImages([]);
     },
   });
+
+  const [deleteCarImage, { loading: deleteCarImageLoading }] = useMutation(
+    DELETE_CAR_IMAGE_MUTATION,
+    {
+      onCompleted: () => {
+        refetchCarData();
+        toast.success('Image Deleted Successfully.');
+      },
+    },
+  );
 
   const form = useForm<z.infer<typeof NewUpdateCarSchema>>({
     resolver: zodResolver(NewUpdateCarSchema),
@@ -114,6 +124,12 @@ const UpdateCar = () => {
 
   const handleResetFileInput = () => {
     if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const deleteCarImageHandler = async (imageId: string) => {
+    await errorWrapper(async () => {
+      await deleteCarImage({ variables: { carId: car?.id, imageId } });
+    });
   };
 
   async function handleSubmit(data: z.infer<typeof NewUpdateCarSchema>) {
@@ -597,9 +613,16 @@ const UpdateCar = () => {
                                     />
                                     <span
                                       className='absolute top-0 right-0 p-1 bg-rose-700 cursor-pointer'
-                                      onClick={() => handleImagePreviewDeletion(image.public_id)}
+                                      onClick={() =>
+                                        !deleteCarImageLoading &&
+                                        deleteCarImageHandler(image?.public_id)
+                                      }
                                     >
-                                      <Trash2 color='white' className='h-4 w-4' />
+                                      {deleteCarImageLoading ? (
+                                        <LoadingSpinner />
+                                      ) : (
+                                        <Trash2 color='white' className='h-4 w-4' />
+                                      )}
                                     </span>
                                   </div>
                                 ))}

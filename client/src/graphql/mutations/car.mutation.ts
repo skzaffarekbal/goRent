@@ -13,3 +13,9 @@ export const UPDATE_CAR_MUTATION = gql`
     updateCar(carId: $carId, carInput: $carInput)
   }
 `;
+
+export const DELETE_CAR_IMAGE_MUTATION = gql`
+  mutation deleteCarImage($carId: ID!, $imageId: ID!) {
+    deleteCarImage(carId: $carId, imageId: $imageId)
+  }
+`;
