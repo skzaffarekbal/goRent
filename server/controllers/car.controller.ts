@@ -69,7 +69,17 @@ export const getCarById = catchAsyncErrors(async (carId: string) => {
 export const updateCar = catchAsyncErrors(async (carId: string, carInput: CarInput) => {
   const car = await Car.findById(carId);
   if (!car) throw new Error('Car not found');
-  await car.set(carInput).save();
+  let uploadedImagesUrls: { url: string; public_id: string }[] = [];
+  if (carInput.images && carInput.images.length > 0) {
+    uploadedImagesUrls = await uploadMultipleImage(carInput.images, 'goRent/cars');
+  }
+  await car
+    .set({
+      ...carInput,
+      images: uploadedImagesUrls.length > 0 ? [...car.images, ...uploadedImagesUrls] : car.images,
+    })
+    .save();
+
   return true;
 });
 
