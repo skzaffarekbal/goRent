@@ -1,6 +1,7 @@
 import {
   createCar,
   deleteCar,
+  deleteCarImage,
   getAllCars,
   getCarById,
   updateCar,
@@ -38,6 +39,13 @@ export const carResolvers = {
       context: any,
     ) => {
       return updateCar(carId, carInput);
+    },
+    deleteCarImage: (
+      _: any,
+      { carId, imageId }: { carId: string; imageId: string },
+      context: any,
+    ) => {
+      return deleteCarImage(carId, imageId);
     },
     deleteCar: (_: any, { carId }: { carId: string }, context: any) => {
       return deleteCar(carId);

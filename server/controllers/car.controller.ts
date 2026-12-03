@@ -83,6 +83,19 @@ export const updateCar = catchAsyncErrors(async (carId: string, carInput: CarInp
   return true;
 });
 
+export const deleteCarImage = catchAsyncErrors(async (carId: string, imageId: string) => {
+  const car = await Car.findById(carId);
+  if (!car) throw new Error('Car not found');
+
+  const isDeleted = await deleteImageFromCloudinary(imageId);
+  if (isDeleted) {
+    await Car.findByIdAndUpdate(carId, { $pull: { images: { public_id: imageId } } });
+    return true;
+  } else {
+    throw new Error('Image not deleted');
+  }
+});
+
 export const deleteCar = catchAsyncErrors(async (carId: string) => {
   const car = await Car.findById(carId);
   if (!car) throw new Error('Car not found');

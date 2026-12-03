@@ -102,6 +102,7 @@ export const carTypeDefs = gql`
   type Mutation {
     createCar(carInput: CarInput!): Car
     updateCar(carId: ID!, carInput: CarInput!): Boolean
+    deleteCarImage(carId: ID!, imageId: ID!): Boolean
     deleteCar(carId: ID!): Boolean
   }
 `;
