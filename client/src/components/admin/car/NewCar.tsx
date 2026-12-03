@@ -20,6 +20,12 @@ import {
   CarStatus,
   CarTransmissions,
 } from '@gorent/shared';
+import { useMutation } from '@apollo/client/react';
+import { NEW_CAR_MUTATION } from '@/graphql/mutations/car.mutation';
+import { toast } from 'sonner';
+import { GET_ALL_CARS } from '@/graphql/queries/car.queries';
+import { errorWrapper } from '@/utils/helpers';
+import LoadingSpinner from '@/components/layout/LoadingSpinner';
 
 const NewCar = () => {
   const navigate = useNavigate();
@@ -45,10 +51,33 @@ const NewCar = () => {
     },
   });
 
+  const [createCar, { loading }] = useMutation(NEW_CAR_MUTATION, {
+    refetchQueries: [{ query: GET_ALL_CARS }],
+    onCompleted: () => {
+      toast.success('Car Created Successfully.');
+      navigate('/admin/cars');
+    },
+  });
+
+  async function handleSubmit(data: z.infer<typeof NewUpdateCarSchema>) {
+    const carInput = {
+      ...data,
+      doors: Number(data.doors),
+      seats: Number(data.seats),
+      power: Number(data.power),
+      mileage: Number(data.mileage),
+      year: Number(data.year),
+      rentPerDay: Number(data.rentPerDay),
+      images,
+    };
+
+    await errorWrapper(async () => {
+      await createCar({ variables: { carInput } });
+    });
+  }
+
   const selectClassName =
     'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50';
-
-  async function handleSubmit(data: z.infer<typeof NewUpdateCarSchema>) {}
 
   return (
     <AdminLayout>
@@ -68,8 +97,8 @@ const NewCar = () => {
                     Add a New Car
                   </h1>
                   <div className='items-center gap-2 ml-auto'>
-                    <Button type='submit' form='form-new-car' className='w-30'>
-                      Create Car
+                    <Button type='submit' form='form-new-car' className='w-30' disabled={loading}>
+                      {loading ? <LoadingSpinner /> : 'Create Car'}
                     </Button>
                   </div>
                 </div>
