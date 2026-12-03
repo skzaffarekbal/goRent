@@ -22,16 +22,19 @@ import {
   calculateTablePaginationEnd,
   calculateTablePaginationStart,
   errorToast,
+  errorWrapper,
   parseTimestampDate,
 } from '@/utils/helpers';
 import { Pencil, PlusCircle, Search, Tag, Trash2, X } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useQuery } from '@apollo/client/react';
+import { useMutation, useQuery } from '@apollo/client/react';
 import { useState } from 'react';
 import { GET_ALL_CARS } from '@/graphql/queries/car.queries';
 import type { ICar } from '@gorent/shared';
 import { Input } from '@/components/ui/input';
 import CustomPagination from '@/components/layout/CustomPagination';
+import { DELETE_CAR_MUTATION } from '@/graphql/mutations/car.mutation';
+import { toast } from 'sonner';
 
 function ListCars() {
   const [searchParams] = useSearchParams();
@@ -40,7 +43,12 @@ function ListCars() {
   const [searchQuery, setSearchQuery] = useState(query || '');
   const navigate = useNavigate();
 
-  const { error, data, loading } = useQuery<{
+  const {
+    error,
+    data,
+    loading,
+    refetch: refetchCarData,
+  } = useQuery<{
     getAllCars: { cars: ICar[]; pagination: { resPerPage: number; totalCount: number } };
   }>(GET_ALL_CARS, {
     variables: {
@@ -55,6 +63,19 @@ function ListCars() {
 
   const cars = data?.getAllCars?.cars || [];
   const pagination = data?.getAllCars?.pagination as { resPerPage: number; totalCount: number };
+
+  const [deleteCar, { loading: deleteLoading }] = useMutation(DELETE_CAR_MUTATION, {
+    onCompleted: () => {
+      refetchCarData();
+      toast.success('Car Deleted Successfully.');
+    },
+  });
+
+  const deleteCarHandler = async (carId: string) => {
+    await errorWrapper(async () => {
+      await deleteCar({ variables: { carId } });
+    });
+  };
 
   const submitHandler = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -165,7 +186,14 @@ function ListCars() {
                                 <Tag className='h-4 w-4' />
                               </Button>
                             </Link>
-                            <Button className='ms-2' variant='destructive' size='icon'>
+                            <Button
+                              type='button'
+                              className='ms-2'
+                              variant='destructive'
+                              size='icon'
+                              disabled={deleteLoading}
+                              onClick={() => deleteCarHandler(car?.id)}
+                            >
                               <Trash2 className='h-4 w-4' />
                             </Button>
                           </TableCell>
