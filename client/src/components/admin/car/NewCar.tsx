@@ -3,7 +3,7 @@ import { ChevronLeft, Upload, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { NewUpdateCarSchema } from '@/zod-schemas/car.schemas';
@@ -30,6 +30,29 @@ import LoadingSpinner from '@/components/layout/LoadingSpinner';
 const NewCar = () => {
   const navigate = useNavigate();
   const [images, setImages] = useState<string[]>([]);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    Array.from(files || []).forEach((file: File) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        if (reader.readyState === 2) {
+          setImages((prevArray) => [...prevArray, reader.result as string]);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handleImagePreviewDeletion = (image: string) => {
+    setImages((prev) => prev.filter((img) => img !== image));
+  };
+
+  const handleResetFileInput = () => {
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
 
   const form = useForm<z.infer<typeof NewUpdateCarSchema>>({
     resolver: zodResolver(NewUpdateCarSchema),
@@ -483,15 +506,31 @@ const NewCar = () => {
                                   src={image}
                                   width='84'
                                 />
-                                <span className='absolute top-0 right-0 p-1 bg-rose-700'>
+                                <span
+                                  className='absolute top-0 right-0 p-1 bg-rose-700 cursor-pointer'
+                                  onClick={() => handleImagePreviewDeletion(image)}
+                                >
                                   <X color='white' className='h-4 w-4' />
                                 </span>
                               </div>
                             ))}
-                            <div className='flex aspect-square w-full items-center justify-center rounded-md border border-dashed'>
+                            <div
+                              className='flex aspect-square w-full items-center justify-center rounded-md border border-dashed'
+                              onClick={() => fileInputRef.current?.click()}
+                            >
                               <Upload className='h-4 w-4 text-muted-foreground' />
                               <span className='sr-only'>Upload</span>
                             </div>
+
+                            <Input
+                              type='file'
+                              ref={fileInputRef}
+                              accept='image/*'
+                              multiple
+                              className='hidden'
+                              onChange={handleFileChange}
+                              onClick={handleResetFileInput}
+                            />
                           </div>
                         </div>
                       </CardContent>

@@ -109,7 +109,7 @@ export const uploadUserAvatar = catchAsyncErrors(async (avatar: string, userId: 
   }
 
   user.avatar = {
-    public_id: avatarResponse.publicId,
+    public_id: avatarResponse.public_id,
     url: avatarResponse.url,
   };
   await user.save();

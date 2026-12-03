@@ -14,7 +14,7 @@ export const uploadImageToCloudinary = async (image: string, folder: string) => 
     folder: folder,
     resource_type: 'image',
   });
-  return { url: result.secure_url, publicId: result.public_id };
+  return { url: result.secure_url, public_id: result.public_id };
 };
 
 export const uploadMultipleImage = async (images: string[], folder: string) => {
