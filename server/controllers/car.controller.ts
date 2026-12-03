@@ -99,6 +99,13 @@ export const deleteCarImage = catchAsyncErrors(async (carId: string, imageId: st
 export const deleteCar = catchAsyncErrors(async (carId: string) => {
   const car = await Car.findById(carId);
   if (!car) throw new Error('Car not found');
+
+  if (car?.images?.length) {
+    car.images.forEach(async (image) => {
+      await deleteImageFromCloudinary(image?.public_id);
+    });
+  }
+
   await car?.deleteOne();
   return true;
 });
