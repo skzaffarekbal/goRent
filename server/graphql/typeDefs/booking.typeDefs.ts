@@ -36,6 +36,11 @@ export const bookingTypeDefs = gql`
     updatedAt: String!
   }
 
+  type PaginatedBookings {
+    bookings: [Booking]
+    pagination: Pagination
+  }
+
   type CurrentUserBookings {
     bookings: [Booking]
     totalBookings: Int
@@ -99,6 +104,7 @@ export const bookingTypeDefs = gql`
   }
 
   type Query {
+    getAllBookings(page: Int, query: String): PaginatedBookings
     getBookingById(bookingId: String!): Booking!
     getCarBookedDates(carId: String): [String]!
     myBookings(page: Int, query: String): CurrentUserBookings

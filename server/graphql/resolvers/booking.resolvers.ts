@@ -1,6 +1,7 @@
 import { IUser } from '@gorent/shared';
 import {
   createBooking,
+  getAllBookings,
   getBookingById,
   getCarBookedDates,
   getDashboardStats,
@@ -11,6 +12,8 @@ import { BookingInput } from '../../types/booking.types';
 
 export const bookingResolvers = {
   Query: {
+    getAllBookings: (_: any, { page, query }: { page: number; query: string }) =>
+      getAllBookings(page, query),
     getBookingById: (_: any, { bookingId }: { bookingId: string }, { user }: { user: IUser }) =>
       getBookingById(bookingId, user),
     getCarBookedDates: (_: any, { carId }: { carId: string }) => getCarBookedDates(carId),
