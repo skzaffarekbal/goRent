@@ -1,5 +1,49 @@
 import { gql } from '@apollo/client';
 
+export const GET_ALL_BOOKINGS = gql`
+query GetAllBookings($page: Int, $query: String) {
+  getAllBookings(page: $page, query: $query) {
+    bookings {
+      id
+      car {
+        id
+        name
+      }
+      user {
+        id
+        email
+        name
+        avatar {
+          public_id
+          url
+        }
+      }
+      startDate
+      endDate
+      amount {
+        rent
+        discount
+        tax
+        total
+      }
+      daysOfRent
+      rentPerDay
+      paymentInfo {
+        status
+        method
+      }
+      additionalNote
+      createdAt
+      updatedAt
+    }
+    pagination {
+      totalCount
+      resPerPage
+    }
+  }
+}
+`;
+
 export const GET_BOOKING_BY_ID = gql`
 query GetBookingById($bookingId: String!) {
   getBookingById(bookingId: $bookingId) {
