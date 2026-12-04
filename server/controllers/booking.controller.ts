@@ -4,6 +4,19 @@ import Booking from '../models/booking.model';
 import { BookingInput } from '../types/booking.types';
 import APIFilters from '../utils/apiFilters';
 
+export const getAllBookings = catchAsyncErrors(async (page: string | number, query: string) => {
+  const resPerPage = 3;
+  const apiFilter = new APIFilters(Booking).search(query).populate('car user');
+
+  let bookings = await apiFilter.model;
+  const totalCount = bookings.length;
+
+  apiFilter.pagination(page, resPerPage);
+  bookings = await apiFilter.model.clone();
+
+  return { bookings, pagination: { totalCount, resPerPage } };
+});
+
 export const createBooking = catchAsyncErrors(async (bookingInput: any, userId: string) => {
   const newBooking = await Booking.create({ ...bookingInput, user: userId });
   return newBooking;
