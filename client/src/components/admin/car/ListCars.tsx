@@ -139,6 +139,7 @@ function ListCars() {
                         <TableHead className='hidden w-25 sm:table-cell'>Image</TableHead>
                         <TableHead>Name</TableHead>
                         <TableHead>Category</TableHead>
+                        <TableHead>Status</TableHead>
                         <TableHead className='hidden md:table-cell'>Rent Per Day</TableHead>
                         <TableHead className='hidden md:table-cell'>Created At</TableHead>
                         <TableHead>Actions</TableHead>
@@ -171,7 +172,14 @@ function ListCars() {
                           <TableCell className='font-medium'>
                             <Badge variant={'outline'}>{car?.category}</Badge>
                           </TableCell>
-                          <TableCell>${car?.rentPerDay}</TableCell>
+                          <TableCell>
+                            {car?.status === 'Active' ? (
+                              <Badge variant={'default'}>{car?.status}</Badge>
+                            ) : (
+                              <Badge variant={'destructive'}>{car?.status}</Badge>
+                            )}
+                          </TableCell>
+                          <TableCell className='hidden md:table-cell'>${car?.rentPerDay}</TableCell>
                           <TableCell className='hidden md:table-cell'>
                             {parseTimestampDate(car?.createdAt.toString())}
                           </TableCell>
