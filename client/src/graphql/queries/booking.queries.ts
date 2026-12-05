@@ -31,6 +31,7 @@ query GetAllBookings($page: Int, $query: String) {
       paymentInfo {
         status
         method
+        id
       }
       additionalNote
       createdAt
