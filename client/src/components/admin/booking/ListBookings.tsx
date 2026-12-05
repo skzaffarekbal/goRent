@@ -25,7 +25,7 @@ import {
   getUserNameInitials,
   parseTimestampDate,
 } from '@/utils/helpers';
-import { Pencil, Search, Trash2, X } from 'lucide-react';
+import { Receipt, Search, Trash2, X } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@apollo/client/react';
 import { useState } from 'react';
@@ -34,6 +34,7 @@ import { Input } from '@/components/ui/input';
 import CustomPagination from '@/components/layout/CustomPagination';
 import { GET_ALL_BOOKINGS } from '@/graphql/queries/booking.queries';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { BookingDialog } from './BookingDialog';
 
 function ListBookings() {
   const [searchParams] = useSearchParams();
@@ -46,7 +47,7 @@ function ListBookings() {
     error,
     data,
     loading,
-    // refetch: refetchCarData,
+    refetch: refetchBookings,
   } = useQuery<{
     getAllBookings: {
       bookings: IBooking[];
@@ -172,9 +173,13 @@ function ListBookings() {
                           </TableCell>
                           <TableCell>{parseTimestampDate(booking?.createdAt.toString())}</TableCell>
                           <TableCell>
-                            <Link to={`/admin/bookings/${booking?.id}`}>
-                              <Button className='ms-2' variant='outline' size='icon'>
-                                <Pencil className='h-4 w-4' />
+                            <BookingDialog
+                              updateBookingData={booking}
+                              refetchBookings={refetchBookings}
+                            />
+                            <Link to={`/booking/invoice/${booking?.id}`}>
+                              <Button className='ms-2' variant='default' size='icon'>
+                                <Receipt className='h-4 w-4' />
                               </Button>
                             </Link>
                             <Button
