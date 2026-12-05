@@ -8,16 +8,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-// import { Textarea } from '@/components/ui/textarea';
-// import { Label } from '@/components/ui/label';
 import { useState } from 'react';
-// import { errorWrapper } from '@/utils/helpers';
-// import { useMutation } from '@apollo/client/react';
-// import { CREATE_UPDATE_REVIEW_MUTATION } from '@/graphql/mutations/review.mutation';
-// import { toast } from 'sonner';
-// import LoadingSpinner from '../../layout/LoadingSpinner';
+import { errorWrapper } from '@/utils/helpers';
+import { useMutation } from '@apollo/client/react';
+import { toast } from 'sonner';
+import LoadingSpinner from '../../layout/LoadingSpinner';
 import type { IBooking } from '@gorent/shared';
-// import { Badge } from '@/components/ui/badge';
 import { Pencil } from 'lucide-react';
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -38,6 +34,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { UPDATE_BOOKING_MUTATION } from '@/graphql/mutations/booking.mutation';
 
 type Props = {
   updateBookingData: IBooking;
@@ -53,23 +50,24 @@ export function BookingDialog({ updateBookingData, refetchBookings }: Props) {
   );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  //   const [createUpdateReview, { loading }] = useMutation(CREATE_UPDATE_REVIEW_MUTATION, {
-  //     onCompleted: () => {
-  //       toast.success('Review Posted Successfully.');
-  //       setIsDialogOpen(false);
-  //       refetchCar();
-  //     },
-  //   });
+  const [updateBooking, { loading }] = useMutation(UPDATE_BOOKING_MUTATION, {
+    onCompleted: () => {
+      toast.success('Booking Updated Successfully.');
+      setIsDialogOpen(false);
+      refetchBookings();
+    },
+  });
 
   const submitHandler = async () => {
-    // const reviewInput = {
-    //   rating,
-    //   comment,
-    //   car: carId,
-    // };
-    // await errorWrapper(async () => {
-    //   await createUpdateReview({ variables: { reviewInput } });
-    // });
+    const bookingInput = {
+      paymentInfo: {
+        status: paymentStatus,
+        method: paymentMethod,
+      },
+    };
+    await errorWrapper(async () => {
+      await updateBooking({ variables: { bookingId: updateBookingData.id, bookingInput } });
+    });
   };
 
   return (
@@ -203,9 +201,8 @@ export function BookingDialog({ updateBookingData, refetchBookings }: Props) {
           </div>
         </div>
         <DialogFooter>
-          <Button disabled={false} onClick={submitHandler}>
-            {/* {loading ? <LoadingSpinner /> : buttonText} */}
-            Update
+          <Button disabled={loading} onClick={submitHandler}>
+            {loading ? <LoadingSpinner /> : 'Update'}
           </Button>
         </DialogFooter>
       </DialogContent>
