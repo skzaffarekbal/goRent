@@ -22,12 +22,13 @@ import {
   calculateTablePaginationEnd,
   calculateTablePaginationStart,
   errorToast,
+  errorWrapper,
   getUserNameInitials,
   parseTimestampDate,
 } from '@/utils/helpers';
 import { Receipt, Search, Trash2, X } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useQuery } from '@apollo/client/react';
+import { useMutation, useQuery } from '@apollo/client/react';
 import { useState } from 'react';
 import type { IBooking } from '@gorent/shared';
 import { Input } from '@/components/ui/input';
@@ -35,6 +36,8 @@ import CustomPagination from '@/components/layout/CustomPagination';
 import { GET_ALL_BOOKINGS } from '@/graphql/queries/booking.queries';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { BookingDialog } from './BookingDialog';
+import { DELETE_BOOKING_MUTATION } from '@/graphql/mutations/booking.mutation';
+import { toast } from 'sonner';
 
 function ListBookings() {
   const [searchParams] = useSearchParams();
@@ -67,18 +70,19 @@ function ListBookings() {
   const bookings = data?.getAllBookings?.bookings || [];
   const pagination = data?.getAllBookings?.pagination as { resPerPage: number; totalCount: number };
 
-  // const [deleteCar, { loading: deleteLoading }] = useMutation(DELETE_CAR_MUTATION, {
-  //   onCompleted: () => {
-  //     refetchCarData();
-  //     toast.success('Car Deleted Successfully.');
-  //   },
-  // });
+  const [deleteBooking, { loading: deleteLoading }] = useMutation(DELETE_BOOKING_MUTATION, {
+    onCompleted: () => {
+      refetchBookings();
+      toast.success('Booking Deleted Successfully.');
+    },
+  });
 
-  // const deleteCarHandler = async (carId: string) => {
-  //   await errorWrapper(async () => {
-  //     await deleteCar({ variables: { carId } });
-  //   });
-  // };
+  const deleteBookingHandler = async (bookingId: string) => {
+    await errorWrapper(async () => {
+      await deleteBooking({ variables: { bookingId } });
+      refetchBookings();
+    });
+  };
 
   const submitHandler = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -187,8 +191,8 @@ function ListBookings() {
                               className='ms-2'
                               variant='destructive'
                               size='icon'
-                              // disabled={deleteLoading}
-                              // onClick={() => deleteCarHandler(car?.id)}
+                              disabled={deleteLoading}
+                              onClick={() => deleteBookingHandler(booking?.id)}
                             >
                               <Trash2 className='h-4 w-4' />
                             </Button>

@@ -1,6 +1,7 @@
 import { IUser } from '@gorent/shared';
 import {
   createBooking,
+  deleteBooking,
   getAllBookings,
   getBookingById,
   getCarBookedDates,
@@ -39,5 +40,7 @@ export const bookingResolvers = {
       { bookingId, bookingInput }: { bookingId: string; bookingInput: Partial<BookingInput> },
       { user }: { user: IUser },
     ) => updateBooking(bookingId, bookingInput, user),
+    deleteBooking: (_: any, { bookingId }: { bookingId: string }, context: any) =>
+      deleteBooking(bookingId),
   },
 };

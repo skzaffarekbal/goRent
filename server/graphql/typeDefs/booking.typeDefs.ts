@@ -114,5 +114,6 @@ export const bookingTypeDefs = gql`
   type Mutation {
     createBooking(bookingInput: BookingInput!): Booking!
     updateBooking(bookingId: String!, bookingInput: UpdateBookingInput!): Boolean
+    deleteBooking(bookingId: String!): Boolean
   }
 `;
