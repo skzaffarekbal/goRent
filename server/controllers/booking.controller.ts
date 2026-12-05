@@ -56,6 +56,14 @@ export const updateBooking = catchAsyncErrors(
   },
 );
 
+export const deleteBooking = catchAsyncErrors(async (bookingId: string) => {
+  const booking = await Booking.findById(bookingId);
+  if (!booking) throw new Error('Booking not found');
+
+  await booking?.deleteOne();
+  return true;
+});
+
 export const getCarBookedDates = catchAsyncErrors(async (carId: string) => {
   const bookings = await Booking.find({
     car: carId,
