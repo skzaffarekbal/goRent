@@ -185,8 +185,19 @@ export function BookingDialog({ updateBookingData, refetchBookings }: Props) {
           </div>
 
           <div className='grid gap-3'>
-            <Label>Payment Method</Label>
-            <Select value={paymentMethod} onValueChange={(value) => setPaymentMethod(value)}>
+            <Label>
+              Payment Method{' '}
+              {updateBookingData?.paymentInfo?.id && (
+                <span>
+                  <Badge variant={'secondary'}>{updateBookingData?.paymentInfo?.id}</Badge>
+                </span>
+              )}
+            </Label>
+            <Select
+              value={paymentMethod}
+              onValueChange={(value) => setPaymentMethod(value)}
+              //   disabled={!!updateBookingData?.paymentInfo?.id}
+            >
               <SelectTrigger className='w-full'>
                 <SelectValue placeholder='Select a Method' />
               </SelectTrigger>
