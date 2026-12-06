@@ -154,3 +154,27 @@ export const formatAmountWithCommas = (amount: number) => {
     ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount)
     : '$0';
 };
+
+const RATING_BADGE_CLASSES = {
+  5.0: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30 dark:text-emerald-400',
+  4.5: 'bg-green-500/10 text-green-700 border-green-500/30 dark:text-green-400',
+  4.0: 'bg-lime-500/10 text-lime-700 border-lime-500/30 dark:text-lime-400',
+  3.5: 'bg-yellow-500/10 text-yellow-700 border-yellow-500/30 dark:text-yellow-400',
+  3.0: 'bg-amber-500/10 text-amber-700 border-amber-500/30 dark:text-amber-400',
+  2.5: 'bg-orange-500/10 text-orange-700 border-orange-500/30 dark:text-orange-400',
+  2.0: 'bg-orange-600/10 text-orange-800 border-orange-600/30 dark:text-orange-400',
+  1.5: 'bg-red-500/10 text-red-700 border-red-500/30 dark:text-red-400',
+  1.0: 'bg-red-600/10 text-red-800 border-red-600/30 dark:text-red-400',
+  0.5: 'bg-gray-500/10 text-gray-700 border-gray-500/30 dark:text-gray-400',
+};
+
+export const getRatingBadgeClass = (rating: number) => {
+  const numeric = Number(rating);
+  if (Number.isNaN(numeric)) return 'bg-card text-muted-foreground border-border';
+
+  // Clamps to 1.0–5.0 and snaps to nearest 0.5 step
+  const clamped = Math.min(5, Math.max(1, numeric));
+  const step = Math.round(clamped * 2) / 2;
+
+  return RATING_BADGE_CLASSES[step];
+};
