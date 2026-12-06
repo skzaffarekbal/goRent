@@ -219,7 +219,7 @@ function ListCars() {
                         pagination?.resPerPage,
                         pagination?.totalCount,
                       )}{' '}
-                      of <strong>{pagination?.totalCount}</strong> bookings
+                      of <strong>{pagination?.totalCount}</strong> cars
                     </div>
                   </CardFooter>
                 )}
