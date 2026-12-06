@@ -1,5 +1,6 @@
 import { Response } from 'express';
 import {
+  deleteUser,
   forgetPassword,
   getAllUsers,
   login,
@@ -57,5 +58,6 @@ export const userResolvers = {
       _: any,
       { userId, userInput }: { userId: string; userInput: Partial<UserInput> },
     ) => updateUserProfile(userInput, userId),
+    deleteUser: (_: any, { userId }: { userId: string }) => deleteUser(userId),
   },
 };

@@ -71,3 +71,9 @@ export const UPDATE_USER_MUTATION = gql`
     updateUser(userId: $userId, userInput: $userInput)
   }
 `;
+
+export const DELETE_USER_MUTATION = gql`
+  mutation DeleteUser($userId: String!) {
+    deleteUser(userId: $userId)
+  }
+`;

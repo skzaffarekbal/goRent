@@ -2,6 +2,8 @@ import crypto from 'crypto';
 import catchAsyncErrors from '../middlewares/catchAsyncErrors';
 import { UserInput } from '../types/user.types';
 import User from '../models/user.model';
+import Booking from '../models/booking.model';
+import Review from '../models/review.model';
 import * as bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { Response } from 'express';
@@ -186,4 +188,18 @@ export const getAllUsers = catchAsyncErrors(async (page: string | number, query:
   users = await apiFilter.model.clone();
 
   return { users, pagination: { totalCount, resPerPage } };
+});
+
+export const deleteUser = catchAsyncErrors(async (userId: string) => {
+  const user = await User.findById(userId);
+  if (!user) throw new Error('User not found');
+
+  if (user?.avatar?.public_id) {
+    await deleteImageFromCloudinary(user?.avatar?.public_id);
+  }
+
+  await Promise.all([Booking.deleteMany({ user: userId }), Review.deleteMany({ user: userId })]);
+
+  await user?.deleteOne();
+  return true;
 });
