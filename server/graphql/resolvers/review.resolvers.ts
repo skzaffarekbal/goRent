@@ -1,4 +1,9 @@
-import { getAllReviews, canReview, createUpdateReview } from '../../controllers/review.controller';
+import {
+  getAllReviews,
+  canReview,
+  createUpdateReview,
+  deleteReview,
+} from '../../controllers/review.controller';
 import { IUser } from '@gorent/shared';
 import { ReviewInput } from '../../types/review.types';
 
@@ -18,5 +23,6 @@ export const reviewResolver = {
       { reviewInput }: { reviewInput: ReviewInput },
       { user }: { user: IUser },
     ) => createUpdateReview(reviewInput, user?.id),
+    deleteReview: (_: any, { reviewId }: { reviewId: string }) => deleteReview(reviewId),
   },
 };

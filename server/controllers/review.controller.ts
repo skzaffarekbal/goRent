@@ -46,3 +46,16 @@ export const canReview = catchAsyncErrors(async (canReviewCarId: string, userId:
 
   return !!booking;
 });
+
+export const deleteReview = catchAsyncErrors(async (reviewId: string) => {
+  const review = await Review.findById(reviewId).populate('car');
+  if (!review) throw new Error('Review not found');
+
+  const carId = review?.car?.id;
+  await Car.findByIdAndUpdate(carId, {
+    $pull: { reviews: reviewId },
+  });
+
+  await review?.deleteOne();
+  return true;
+});
