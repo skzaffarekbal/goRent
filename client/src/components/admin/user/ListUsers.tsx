@@ -38,6 +38,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { GET_ALL_USERS } from '@/graphql/queries/user.queries';
 import { userVar } from '@/apollo/apollo-vars';
 import type { IUser } from '@gorent/shared';
+import { UserDialog } from './UserDialog';
 
 function ListUsers() {
   const [searchParams] = useSearchParams();
@@ -51,7 +52,7 @@ function ListUsers() {
     error,
     data,
     loading,
-    // refetch: refetchBookings,
+    refetch: refetchUsers,
   } = useQuery<{
     getAllUsers: {
       users: IUser[];
@@ -167,16 +168,11 @@ function ListUsers() {
                           </TableCell>
                           <TableCell>{parseTimestampDate(user?.createdAt.toString())}</TableCell>
                           <TableCell>
-                            {/* <BookingDialog
-                              updateBookingData={booking}
-                              refetchBookings={refetchBookings}
-                            /> */}
-                            {/* <Link to={`/booking/invoice/${booking?.id}`}>
-                              <Button className='ms-2' variant='default' size='icon'>
-                                <Receipt className='h-4 w-4' />
-                              </Button>
-                            </Link> */}
-                            {loginUser?.id === user.id ? null : (
+                            {user.id === import.meta.env.VITE_ROOT_ADMIN_ID ? null : (
+                              <UserDialog updateUserData={user} refetchUsers={refetchUsers} />
+                            )}
+                            {loginUser?.id === user.id ||
+                            user.id === import.meta.env.VITE_ROOT_ADMIN_ID ? null : (
                               <Button
                                 type='button'
                                 className='ms-2'

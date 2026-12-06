@@ -65,3 +65,9 @@ export const RESET_PASSWORD_MUTATION = gql`
     resetPassword(token: $token, password: $password, confirmPassword: $confirmPassword)
   }
 `;
+
+export const UPDATE_USER_MUTATION = gql`
+  mutation UpdateUser($userId: String!, $userInput: UpdateUserInput!) {
+    updateUser(userId: $userId, userInput: $userInput)
+  }
+`;

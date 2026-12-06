@@ -166,8 +166,9 @@ function ListCars() {
                               />
                             )}
                           </TableCell>
-                          <TableCell className='font-medium'>
+                          <TableCell className='font-medium flex flex-col gap-1'>
                             <Link to={`/car/${car.id}`}>{car.name}</Link>
+                            <Badge variant={'outline'}>{car?.id}</Badge>
                           </TableCell>
                           <TableCell className='font-medium'>
                             <Badge variant={'outline'}>{car?.category}</Badge>

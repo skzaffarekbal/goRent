@@ -53,5 +53,9 @@ export const userResolvers = {
         confirmPassword,
       }: { token: string; password: string; confirmPassword: string },
     ) => resetPassword(token, password, confirmPassword),
+    updateUser: (
+      _: any,
+      { userId, userInput }: { userId: string; userInput: Partial<UserInput> },
+    ) => updateUserProfile(userInput, userId),
   },
 };

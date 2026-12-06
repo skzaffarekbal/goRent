@@ -33,6 +33,7 @@ export const userTypeDefs = gql`
     name: String!
     email: String!
     phone: String!
+    role: [String]
   }
 
   type Query {
@@ -49,5 +50,6 @@ export const userTypeDefs = gql`
     uploadUserAvatar(avatar: String!): Boolean
     forgetPassword(email: String!): Boolean
     resetPassword(token: String!, password: String!, confirmPassword: String!): Boolean
+    updateUser(userId: String!, userInput: UpdateUserInput!): Boolean
   }
 `;
