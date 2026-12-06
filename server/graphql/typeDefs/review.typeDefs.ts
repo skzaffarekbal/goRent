@@ -11,6 +11,11 @@ export const reviewTypeDefs = gql`
     updatedAt: String
   }
 
+  type PaginatedReviews {
+    reviews: [Review]
+    pagination: Pagination
+  }
+
   input ReviewInput {
     rating: Float!
     comment: String!
@@ -18,6 +23,7 @@ export const reviewTypeDefs = gql`
   }
 
   type Query {
+    getAllReviews(page: Int, query: String): PaginatedReviews
     canReview(canReviewCarId: ID): Boolean
   }
 
