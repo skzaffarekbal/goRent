@@ -51,5 +51,6 @@ export const userTypeDefs = gql`
     forgetPassword(email: String!): Boolean
     resetPassword(token: String!, password: String!, confirmPassword: String!): Boolean
     updateUser(userId: String!, userInput: UpdateUserInput!): Boolean
+    deleteUser(userId: String!): Boolean
   }
 `;

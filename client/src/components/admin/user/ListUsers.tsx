@@ -22,23 +22,23 @@ import {
   calculateTablePaginationEnd,
   calculateTablePaginationStart,
   errorToast,
-  //   errorWrapper,
+  errorWrapper,
   getUserNameInitials,
   parseTimestampDate,
 } from '@/utils/helpers';
 import { Search, Trash2, X } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useQuery, useReactiveVar } from '@apollo/client/react';
+import { useMutation, useQuery, useReactiveVar } from '@apollo/client/react';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import CustomPagination from '@/components/layout/CustomPagination';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-// import { BookingDialog } from './BookingDialog';
-// import { toast } from 'sonner';
+import { toast } from 'sonner';
 import { GET_ALL_USERS } from '@/graphql/queries/user.queries';
 import { userVar } from '@/apollo/apollo-vars';
 import type { IUser } from '@gorent/shared';
 import { UserDialog } from './UserDialog';
+import { DELETE_USER_MUTATION } from '@/graphql/mutations/user.mutations';
 
 function ListUsers() {
   const [searchParams] = useSearchParams();
@@ -72,19 +72,18 @@ function ListUsers() {
   const users = data?.getAllUsers?.users || [];
   const pagination = data?.getAllUsers?.pagination as { resPerPage: number; totalCount: number };
 
-  //   const [deleteBooking, { loading: deleteLoading }] = useMutation(DELETE_BOOKING_MUTATION, {
-  //     onCompleted: () => {
-  //       refetchBookings();
-  //       toast.success('Booking Deleted Successfully.');
-  //     },
-  //   });
+  const [deleteUser, { loading: deleteLoading }] = useMutation(DELETE_USER_MUTATION, {
+    onCompleted: () => {
+      refetchUsers();
+      toast.success('User Deleted Successfully.');
+    },
+  });
 
-  //   const deleteBookingHandler = async (bookingId: string) => {
-  //     await errorWrapper(async () => {
-  //       await deleteBooking({ variables: { bookingId } });
-  //       refetchBookings();
-  //     });
-  //   };
+  const deleteUserHandler = async (userId: string) => {
+    await errorWrapper(async () => {
+      await deleteUser({ variables: { userId } });
+    });
+  };
 
   const submitHandler = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -178,8 +177,8 @@ function ListUsers() {
                                 className='ms-2'
                                 variant='destructive'
                                 size='icon'
-                                //   disabled={deleteLoading}
-                                //   onClick={() => deleteBookingHandler(booking?.id)}
+                                disabled={deleteLoading}
+                                onClick={() => deleteUserHandler(user?.id)}
                               >
                                 <Trash2 className='h-4 w-4' />
                               </Button>
