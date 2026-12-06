@@ -22,6 +22,7 @@ import {
   calculateTablePaginationEnd,
   calculateTablePaginationStart,
   errorToast,
+  getRatingBadgeClass,
   //   errorWrapper,
   getUserNameInitials,
   parseTimestampDate,
@@ -148,7 +149,15 @@ function ListReview() {
                           <TableCell className=''>
                             <Badge variant={'outline'}>{review?.id}</Badge>
                           </TableCell>
-                          <TableCell className='font-medium'>{review?.rating}</TableCell>
+                          <TableCell className='font-medium'>
+                            <div
+                              className={`text-base text-center font-bold p-1 border rounded-lg ${getRatingBadgeClass(
+                                review?.rating,
+                              )}`}
+                            >
+                              {review?.rating ? Number(review.rating).toFixed(1) : 'N/A'}
+                            </div>
+                          </TableCell>
                           <TableCell className=''>
                             <div className='text-muted-foreground text-wrap w-80 pr-2 max-h-12 overflow-scroll'>
                               {review?.comment}
