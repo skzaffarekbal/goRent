@@ -21,6 +21,7 @@ import NewCar from './components/admin/car/NewCar';
 import UpdateCar from './components/admin/car/UpdateCar';
 import ListBookings from './components/admin/booking/ListBookings';
 import ListUsers from './components/admin/user/ListUsers';
+import ListReview from './components/admin/review/ListReview';
 
 function App() {
   return (
@@ -122,6 +123,15 @@ function App() {
           element={
             <ProtectedRoute requiredRoles={['admin']}>
               <ListUsers />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path='/admin/reviews'
+          element={
+            <ProtectedRoute requiredRoles={['admin']}>
+              <ListReview />
             </ProtectedRoute>
           }
         />
