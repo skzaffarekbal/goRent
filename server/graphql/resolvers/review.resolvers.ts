@@ -1,9 +1,11 @@
-import { canReview, createUpdateReview } from '../../controllers/review.controller';
+import { getAllReviews, canReview, createUpdateReview } from '../../controllers/review.controller';
 import { IUser } from '@gorent/shared';
 import { ReviewInput } from '../../types/review.types';
 
 export const reviewResolver = {
   Query: {
+    getAllReviews: (_: any, { page, query }: { page: number; query: string }) =>
+      getAllReviews(page, query),
     canReview: (
       _: any,
       { canReviewCarId }: { canReviewCarId: string },

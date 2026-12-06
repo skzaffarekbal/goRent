@@ -2,8 +2,21 @@ import catchAsyncErrors from '../middlewares/catchAsyncErrors';
 import { ReviewInput } from '../types/review.types';
 import Review from '../models/review.model';
 import Car from '../models/car.model';
-import { IReview } from '@gorent/shared';
 import Booking from '../models/booking.model';
+import APIFilters from '../utils/apiFilters';
+
+export const getAllReviews = catchAsyncErrors(async (page: string | number, query: string) => {
+  const resPerPage = 3;
+  const apiFilter = new APIFilters(Review).filters({ car: query }).populate('car user');
+
+  let reviews = await apiFilter.model;
+  const totalCount = reviews.length;
+
+  apiFilter.pagination(page, resPerPage);
+  reviews = await apiFilter.model.clone();
+
+  return { reviews, pagination: { totalCount, resPerPage } };
+});
 
 export const createUpdateReview = catchAsyncErrors(
   async (reviewInput: ReviewInput, userId: string) => {
