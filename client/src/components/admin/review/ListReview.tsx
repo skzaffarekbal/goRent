@@ -23,20 +23,21 @@ import {
   calculateTablePaginationStart,
   errorToast,
   getRatingBadgeClass,
-  //   errorWrapper,
+  errorWrapper,
   getUserNameInitials,
   parseTimestampDate,
 } from '@/utils/helpers';
 import { Search, Trash2, X } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useQuery } from '@apollo/client/react';
+import { useMutation, useQuery } from '@apollo/client/react';
 import { useState } from 'react';
 import type { IReview } from '@gorent/shared';
 import { Input } from '@/components/ui/input';
 import CustomPagination from '@/components/layout/CustomPagination';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-// import { toast } from 'sonner';
+import { toast } from 'sonner';
 import { GET_ALL_REVIEWS } from '@/graphql/queries/review.queries';
+import { DELETE_REVIEW_MUTATION } from '@/graphql/mutations/review.mutation';
 
 function ListReview() {
   const [searchParams] = useSearchParams();
@@ -49,7 +50,7 @@ function ListReview() {
     error,
     data,
     loading,
-    // refetch: refetchReviews,
+    refetch: refetchReviews,
   } = useQuery<{
     getAllReviews: {
       reviews: IReview[];
@@ -69,19 +70,19 @@ function ListReview() {
   const reviews = data?.getAllReviews?.reviews || [];
   const pagination = data?.getAllReviews?.pagination as { resPerPage: number; totalCount: number };
 
-  //   const [deleteBooking, { loading: deleteLoading }] = useMutation(DELETE_BOOKING_MUTATION, {
-  //     onCompleted: () => {
-  //       refetchBookings();
-  //       toast.success('Booking Deleted Successfully.');
-  //     },
-  //   });
+  const [deleteReview, { loading: deleteLoading }] = useMutation(DELETE_REVIEW_MUTATION, {
+    onCompleted: () => {
+      refetchReviews();
+      toast.success('Review Deleted Successfully.');
+    },
+  });
 
   const deleteReviewHandler = async (reviewId: string) => {
     console.log(reviewId);
-    // await errorWrapper(async () => {
-    //   await deleteBooking({ variables: { bookingId } });
-    //   refetchBookings();
-    // });
+    await errorWrapper(async () => {
+      await deleteReview({ variables: { reviewId } });
+      refetchReviews();
+    });
   };
 
   const submitHandler = (e: React.FormEvent<HTMLFormElement>) => {
@@ -208,7 +209,7 @@ function ListReview() {
                               className='ms-2'
                               variant='destructive'
                               size='icon'
-                              //   disabled={deleteLoading}
+                              disabled={deleteLoading}
                               onClick={() => deleteReviewHandler(review?.id)}
                             >
                               <Trash2 className='h-4 w-4' />
