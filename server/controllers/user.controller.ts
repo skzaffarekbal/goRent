@@ -8,6 +8,7 @@ import { Response } from 'express';
 import { deleteImageFromCloudinary, uploadImageToCloudinary } from '../utils/cloudinary';
 import { resetPasswordHTMLTemplate } from '../utils/emailTemplate';
 import sendEmail from '../utils/sendEmail';
+import APIFilters from '../utils/apiFilters';
 
 export const registerUser = catchAsyncErrors(async (userInput: UserInput, res: Response) => {
   const { name, email, password, phone } = userInput;
@@ -173,3 +174,16 @@ export const resetPassword = catchAsyncErrors(
     return true;
   },
 );
+
+export const getAllUsers = catchAsyncErrors(async (page: string | number, query: string) => {
+  const resPerPage = 10;
+  const apiFilter = new APIFilters(User).search(query);
+
+  let users = await apiFilter.model;
+  const totalCount = users.length;
+
+  apiFilter.pagination(page, resPerPage);
+  users = await apiFilter.model.clone();
+
+  return { users, pagination: { totalCount, resPerPage } };
+});
