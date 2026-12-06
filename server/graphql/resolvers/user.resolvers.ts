@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import {
   forgetPassword,
+  getAllUsers,
   login,
   registerUser,
   resetPassword,
@@ -13,6 +14,8 @@ import { IUser } from '@gorent/shared';
 
 export const userResolvers = {
   Query: {
+    getAllUsers: (_: any, { page, query }: { page: number; query: string }) =>
+      getAllUsers(page, query),
     me: (_: any, __: any, { user }: { user: IUser }) => {
       return user;
     },

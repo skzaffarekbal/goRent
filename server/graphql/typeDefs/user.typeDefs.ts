@@ -17,6 +17,11 @@ export const userTypeDefs = gql`
     updatedAt: String!
   }
 
+  type PaginatedUsers {
+    users: [User]
+    pagination: Pagination
+  }
+
   input UserInput {
     name: String!
     email: String!
@@ -31,6 +36,7 @@ export const userTypeDefs = gql`
   }
 
   type Query {
+    getAllUsers(page: Int, query: String): PaginatedUsers
     me: User
     logout: Boolean
   }
