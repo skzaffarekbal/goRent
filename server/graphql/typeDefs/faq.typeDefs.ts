@@ -6,6 +6,7 @@ export const faqTypeDefs = gql`
     user: User
     question: String
     answer: String
+    isActive: Boolean
     createdAt: String
     updatedAt: String
   }
@@ -13,9 +14,14 @@ export const faqTypeDefs = gql`
   input FaqInput {
     question: String!
     answer: String!
+    isActive: Boolean!
   }
 
   type Query {
     getAllFaqs: [FAQ]
+  }
+
+  type Mutation {
+    createFaq(faqInput: FaqInput!): FAQ
   }
 `;
