@@ -11,3 +11,11 @@ export const createFaq = catchAsyncErrors(async (faqInput: FaqInput, userId: str
   const faq = await FAQ.create({ ...faqInput, user: userId });
   return faq;
 });
+
+export const updateFaq = catchAsyncErrors(async (faqId: string, faqInput: FaqInput) => {
+  const faq = await FAQ.findByIdAndUpdate(faqId, faqInput, { new: true });
+  if (!faq) {
+    throw new Error('FAQ not found');
+  }
+  return faq;
+});
