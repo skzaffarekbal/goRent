@@ -1,8 +1,8 @@
 import gql from 'graphql-tag';
 
 export const GET_ALL_FAQS = gql`
-query GetAllFaqs {
-  getAllFaqs {
+query GetAllFaqs($isActive: Boolean) {
+  getAllFaqs(isActive: $isActive) {
     id
     user {
       name

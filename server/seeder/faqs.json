@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What documents do I need to rent a car?",
+    "answer": "You typically need a valid driver's license and a credit card in your name."
+  },
+  {
+    "question": "Are there any age restrictions for renting a car?",
+    "answer": "Most car rental companies require drivers to be at least 21 years old, although some companies may charge additional fees for drivers under the age of 25."
+  },
+  {
+    "question": "Can I drop off the rental car at a different location?",
+    "answer": "Yes, but there may be an additional fee for one-way rentals."
+  },
+  {
+    "question": "What happens if I return the car late?",
+    "answer": "Most car rental companies charge for an extra day if you return the car late."
+  },
+  {
+    "question": "Are there any mileage limits when renting a car?",
+    "answer": "This depends on the rental company. Some offer unlimited mileage, while others may have a daily limit."
+  }
+]

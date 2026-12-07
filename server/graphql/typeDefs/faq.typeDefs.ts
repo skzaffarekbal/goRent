@@ -18,7 +18,7 @@ export const faqTypeDefs = gql`
   }
 
   type Query {
-    getAllFaqs: [FAQ]
+    getAllFaqs(isActive: Boolean): [FAQ]
   }
 
   type Mutation {
