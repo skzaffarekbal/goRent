@@ -79,5 +79,10 @@ query GetCarById($carId: ID!, $getCarBookedDatesCarId2: String, $canReviewCarId:
   }
   getCarBookedDates(carId: $getCarBookedDatesCarId2)
   canReview(canReviewCarId: $canReviewCarId)
+  getAllFaqs(isActive: true){
+    id
+    question
+    answer
+  }
 }
 `;

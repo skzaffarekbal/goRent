@@ -2,8 +2,8 @@ import catchAsyncErrors from '../middlewares/catchAsyncErrors';
 import FAQ from '../models/faq.model';
 import { FaqInput } from '../types/faq.types';
 
-export const getAllFaqs = catchAsyncErrors(async () => {
-  const faqs = await FAQ.find().populate('user');
+export const getAllFaqs = catchAsyncErrors(async (isActive?: boolean) => {
+  const faqs = await FAQ.find(isActive ? { isActive } : {}).populate('user');
   return faqs;
 });
 

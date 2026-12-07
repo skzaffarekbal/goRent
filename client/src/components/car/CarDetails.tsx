@@ -5,7 +5,7 @@ import { MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { GET_CAR_BY_ID } from '@/graphql/queries/car.queries';
-import type { ICar } from '@gorent/shared';
+import type { ICar, IFaq } from '@gorent/shared';
 import CarFeatures from '@/components/car/CarFeatures';
 
 import { CarFaqs } from '@/components/car/CarFaqs';
@@ -23,6 +23,7 @@ const CarDetails = () => {
     getCarById: ICar;
     getCarBookedDates: string[];
     canReview: boolean;
+    getAllFaqs: IFaq[];
   }>(GET_CAR_BY_ID, {
     variables: {
       carId: params?.id,
@@ -33,6 +34,7 @@ const CarDetails = () => {
 
   const car: ICar = data?.getCarById;
   const bookedDates: string[] = data?.getCarBookedDates || [];
+  const faqs: IFaq[] = data?.getAllFaqs || [];
 
   if (loading) {
     return <LoadingSpinner fullScreen={true} size={60} />;
@@ -91,7 +93,7 @@ const CarDetails = () => {
           </Card>
 
           <CarFeatures car={car} />
-          <CarFaqs />
+          <CarFaqs faqs={faqs} />
 
           <CarReviews
             carId={car.id}
