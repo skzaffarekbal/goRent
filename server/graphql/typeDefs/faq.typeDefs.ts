@@ -24,5 +24,6 @@ export const faqTypeDefs = gql`
   type Mutation {
     createFaq(faqInput: FaqInput!): FAQ
     updateFaq(faqId: String!, faqInput: FaqInput!): FAQ
+    deleteFaq(faqId: String!): Boolean
   }
 `;

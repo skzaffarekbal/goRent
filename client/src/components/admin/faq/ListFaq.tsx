@@ -11,20 +11,15 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import {
-  errorToast,
-  //   errorWrapper,
-  getUserNameInitials,
-  parseTimestampDate,
-} from '@/utils/helpers';
+import { errorToast, errorWrapper, getUserNameInitials, parseTimestampDate } from '@/utils/helpers';
 import { Trash2 } from 'lucide-react';
-import { useQuery } from '@apollo/client/react';
+import { useMutation, useQuery } from '@apollo/client/react';
 import type { IFaq } from '@gorent/shared';
-// import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-// import { toast } from 'sonner';
+import { toast } from 'sonner';
 import { GET_ALL_FAQS } from '@/graphql/queries/faq.queries';
 import { FaqDialog } from './FaqDialog';
+import { DELETE_FAQ_MUTATION } from '@/graphql/mutations/faq.mutation';
 
 function ListFaq() {
   const {
@@ -42,20 +37,19 @@ function ListFaq() {
 
   const faqs = data?.getAllFaqs || [];
 
-  //   const [deleteReview, { loading: deleteLoading }] = useMutation(DELETE_REVIEW_MUTATION, {
-  //     onCompleted: () => {
-  //       refetchReviews();
-  //       toast.success('Review Deleted Successfully.');
-  //     },
-  //   });
+  const [deleteFaq, { loading: deleteLoading }] = useMutation(DELETE_FAQ_MUTATION, {
+    onCompleted: () => {
+      refetchFaqs();
+      toast.success('FAQ Deleted Successfully.');
+    },
+  });
 
-  //   const deleteReviewHandler = async (reviewId: string) => {
-  //     console.log(reviewId);
-  //     await errorWrapper(async () => {
-  //       await deleteReview({ variables: { reviewId } });
-  //       refetchReviews();
-  //     });
-  //   };
+  const deleteFaqHandler = async (faqId: string) => {
+    await errorWrapper(async () => {
+      await deleteFaq({ variables: { faqId } });
+      refetchFaqs();
+    });
+  };
 
   return (
     <AdminLayout>
@@ -132,8 +126,8 @@ function ListFaq() {
                                 className='ms-2'
                                 variant='destructive'
                                 size='icon'
-                                //   disabled={deleteLoading}
-                                //   onClick={() => deleteReviewHandler(faq?.id)}
+                                disabled={deleteLoading}
+                                onClick={() => deleteFaqHandler(faq?.id)}
                               >
                                 <Trash2 className='h-4 w-4' />
                               </Button>

@@ -15,3 +15,9 @@ mutation UpdateFaq($faqId: String!, $faqInput: FaqInput!) {
   }
 }
 `;
+
+export const DELETE_FAQ_MUTATION = gql`
+mutation DeleteFaq($faqId: String!) {
+  deleteFaq(faqId: $faqId)
+}
+`;
