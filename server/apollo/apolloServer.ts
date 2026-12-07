@@ -19,19 +19,29 @@ import { paymentResolvers } from '../graphql/resolvers/payment.resolvers';
 import { webhookHandler } from '../controllers/payment.controller';
 import { reviewResolver } from '../graphql/resolvers/review.resolvers';
 import { reviewTypeDefs } from '../graphql/typeDefs/review.typeDefs';
+import { faqResolver } from '../graphql/resolvers/faq.resolvers';
+import { faqTypeDefs } from '../graphql/typeDefs/faq.typeDefs';
 
 interface CustomJwtPayload {
   _id: string;
 }
 
 export async function startApolloServer(app: Application) {
-  const typeDefs = [carTypeDefs, userTypeDefs, bookingTypeDefs, paymentTypeDefs, reviewTypeDefs];
+  const typeDefs = [
+    carTypeDefs,
+    userTypeDefs,
+    bookingTypeDefs,
+    paymentTypeDefs,
+    reviewTypeDefs,
+    faqTypeDefs,
+  ];
   const resolvers = [
     carResolvers,
     userResolvers,
     bookingResolvers,
     paymentResolvers,
     reviewResolver,
+    faqResolver,
   ];
 
   const schema = makeExecutableSchema({
