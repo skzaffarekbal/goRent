@@ -1,5 +1,5 @@
 import { IUser } from '@gorent/shared';
-import { createFaq, getAllFaqs } from '../../controllers/faq.controller';
+import { createFaq, getAllFaqs, updateFaq } from '../../controllers/faq.controller';
 import { FaqInput } from '../../types/faq.types';
 
 export const faqResolver = {
@@ -9,5 +9,7 @@ export const faqResolver = {
   Mutation: {
     createFaq: async (_: any, { faqInput }: { faqInput: FaqInput }, { user }: { user: IUser }) =>
       createFaq(faqInput, user?.id),
+    updateFaq: async (_: any, { faqId, faqInput }: { faqId: string; faqInput: FaqInput }) =>
+      updateFaq(faqId, faqInput),
   },
 };

@@ -7,3 +7,11 @@ mutation CreateFaq($faqInput: FaqInput!) {
   }
 }
 `;
+
+export const UPDATE_FAQ_MUTATION = gql`
+mutation UpdateFaq($faqId: String!, $faqInput: FaqInput!) {
+  updateFaq(faqId: $faqId, faqInput: $faqInput) {
+    id
+  }
+}
+`;

@@ -23,7 +23,7 @@ import * as z from 'zod';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
 import { CreateFaqSchema } from '@/zod-schemas/faq.schemas';
-import { CREATE_FAQ_MUTATION } from '@/graphql/mutations/faq.mutation';
+import { CREATE_FAQ_MUTATION, UPDATE_FAQ_MUTATION } from '@/graphql/mutations/faq.mutation';
 import { Textarea } from '@/components/ui/textarea';
 
 type Props = {
@@ -55,13 +55,14 @@ export function FaqDialog({ updateFaqData, refetchFaqs }: Props) {
     },
   });
 
-  //   const handleCheckboxChange = (role: string) => {
-  //     if (selectedRoles.includes(role)) {
-  //       setSelectedRoles(selectedRoles.filter((r) => r !== role));
-  //     } else {
-  //       setSelectedRoles([...selectedRoles, role]);
-  //     }
-  //   };
+  const [updateFaq, { loading: updateFaqLoading }] = useMutation(UPDATE_FAQ_MUTATION, {
+    onCompleted: () => {
+      toast.success('Faq Updated Successfully.');
+      setIsDialogOpen(false);
+      refetchFaqs();
+      form.reset();
+    },
+  });
 
   const submitHandler = async (data: z.infer<typeof CreateFaqSchema>) => {
     const faqInput = {
@@ -70,7 +71,9 @@ export function FaqDialog({ updateFaqData, refetchFaqs }: Props) {
       isActive: isActive,
     };
     if (updateFaqData?.id) {
-      console.log('update faq');
+      await errorWrapper(async () => {
+        await updateFaq({ variables: { faqId: updateFaqData.id, faqInput } });
+      });
     } else {
       await errorWrapper(async () => {
         await createFaq({ variables: { faqInput } });
@@ -156,8 +159,14 @@ export function FaqDialog({ updateFaqData, refetchFaqs }: Props) {
             </div>
           </div>
           <DialogFooter>
-            <Button disabled={createFaqLoading} type='submit'>
-              {createFaqLoading ? <LoadingSpinner /> : updateFaqData ? 'Update' : 'Create'}
+            <Button disabled={createFaqLoading || updateFaqLoading} type='submit'>
+              {createFaqLoading || updateFaqLoading ? (
+                <LoadingSpinner />
+              ) : updateFaqData ? (
+                'Update'
+              ) : (
+                'Create'
+              )}
             </Button>
           </DialogFooter>
         </form>
