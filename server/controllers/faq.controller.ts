@@ -19,3 +19,12 @@ export const updateFaq = catchAsyncErrors(async (faqId: string, faqInput: FaqInp
   }
   return faq;
 });
+
+export const deleteFaq = catchAsyncErrors(async (faqId: string) => {
+  const faq = await FAQ.findById(faqId);
+  if (!faq) {
+    throw new Error('FAQ not found');
+  }
+  await faq.deleteOne();
+  return true;
+});
