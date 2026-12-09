@@ -22,6 +22,10 @@ export const couponTypeDefs = gql`
   }
 
   type Query {
-    getAllCoupons: String
+    getAllCoupons(carId: String!): [Coupon]
+  }
+
+  type Mutation {
+    createCoupon(couponInput: CouponInput!): Coupon
   }
 `;
