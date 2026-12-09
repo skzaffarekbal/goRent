@@ -3,8 +3,8 @@ import Car from '../models/car.model';
 import Coupon from '../models/coupon.model';
 import { CouponInput } from '../types/coupon.types';
 
-export const getAllCoupons = catchAsyncErrors(async (carId: string) => {
-  const coupons = await Coupon.find({ car: carId });
+export const getAllCoupons = catchAsyncErrors(async (carId?: string | null) => {
+  const coupons = await Coupon.find(carId ? { car: carId } : {}).populate('car user');
   return coupons;
 });
 
