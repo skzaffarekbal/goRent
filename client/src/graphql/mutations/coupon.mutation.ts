@@ -7,3 +7,17 @@ mutation CreateCoupon($couponInput: CouponInput!) {
   }
 }
 `;
+
+export const UPDATE_COUPON_MUTATION = gql`
+mutation UpdateCoupon($couponInput: CouponInput!, $couponId: String!) {
+  updateCoupon(couponInput: $couponInput, couponId: $couponId) {
+    id
+  }
+}
+`;
+
+export const DELETE_COUPON_MUTATION = gql`
+mutation DeleteCoupon($couponId: String!) {
+  deleteCoupon(couponId: $couponId)
+}
+`;
