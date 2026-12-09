@@ -9,7 +9,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { useState } from 'react';
-import { errorWrapper, parseTimestampDate } from '@/utils/helpers';
+import { errorWrapper } from '@/utils/helpers';
 import { useMutation } from '@apollo/client/react';
 import { toast } from 'sonner';
 import LoadingSpinner from '../../layout/LoadingSpinner';
@@ -21,7 +21,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Badge } from '@/components/ui/badge';
 import { CreateCouponSchema } from '@/zod-schemas/coupon.schema';
-import { CREATE_COUPON_MUTATION } from '@/graphql/mutations/coupon.mutation';
+import {
+  CREATE_COUPON_MUTATION,
+  UPDATE_COUPON_MUTATION,
+} from '@/graphql/mutations/coupon.mutation';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
@@ -43,7 +46,7 @@ export function CouponDialog({ carId, updateCouponData, refetchCoupons }: Props)
     defaultValues: updateCouponData
       ? {
           ...updateCouponData,
-          expiry: new Date(parseTimestampDate(updateCouponData?.expiry?.toString())),
+          expiry: new Date(Number(updateCouponData.expiry)),
         }
       : {
           name: '',
@@ -62,14 +65,14 @@ export function CouponDialog({ carId, updateCouponData, refetchCoupons }: Props)
     },
   });
 
-  //   const [updateFaq, { loading: updateFaqLoading }] = useMutation(UPDATE_FAQ_MUTATION, {
-  //     onCompleted: () => {
-  //       toast.success('Faq Updated Successfully.');
-  //       setIsDialogOpen(false);
-  //       refetchFaqs();
-  //       form.reset();
-  //     },
-  //   });
+  const [updateCoupon, { loading: updateCouponLoading }] = useMutation(UPDATE_COUPON_MUTATION, {
+    onCompleted: () => {
+      toast.success('Coupon Updated Successfully.');
+      setIsDialogOpen(false);
+      refetchCoupons();
+      form.reset();
+    },
+  });
 
   const submitHandler = async (data: z.infer<typeof CreateCouponSchema>) => {
     const couponInput = {
@@ -77,15 +80,14 @@ export function CouponDialog({ carId, updateCouponData, refetchCoupons }: Props)
       code: data.code,
       discountPercent: data.discountPercent,
       expiry: data.expiry.toISOString(),
-      car: carId,
     };
     if (updateCouponData?.id) {
-      //   await errorWrapper(async () => {
-      //     await updateFaq({ variables: { faqId: updateFaqData.id, faqInput } });
-      //   });
+      await errorWrapper(async () => {
+        await updateCoupon({ variables: { couponId: updateCouponData.id, couponInput } });
+      });
     } else {
       await errorWrapper(async () => {
-        await createCoupon({ variables: { couponInput } });
+        await createCoupon({ variables: { couponInput: { ...couponInput, car: carId } } });
       });
     }
   };
@@ -200,14 +202,6 @@ export function CouponDialog({ carId, updateCouponData, refetchCoupons }: Props)
                           />
                         </PopoverContent>
                       </Popover>
-                      {/* <Input
-                        {...field}
-                        type='date'
-                        id='form-coupon-input-expiry'
-                        aria-invalid={fieldState.invalid}
-                        placeholder='Write a Discount Percentage'
-                        autoComplete='discountPercent'
-                      /> */}
                       {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                     </Field>
                   )}
@@ -216,8 +210,14 @@ export function CouponDialog({ carId, updateCouponData, refetchCoupons }: Props)
             </div>
           </div>
           <DialogFooter>
-            <Button disabled={createCouponLoading} type='submit'>
-              {createCouponLoading ? <LoadingSpinner /> : updateCouponData ? 'Update' : 'Create'}
+            <Button disabled={createCouponLoading || updateCouponLoading} type='submit'>
+              {createCouponLoading || updateCouponLoading ? (
+                <LoadingSpinner />
+              ) : updateCouponData ? (
+                'Update'
+              ) : (
+                'Create'
+              )}
             </Button>
           </DialogFooter>
         </form>

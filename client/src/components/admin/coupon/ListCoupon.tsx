@@ -2,7 +2,14 @@ import LoadingSpinner from '@/components/layout/LoadingSpinner';
 import AdminLayout from '../AdminLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -11,28 +18,42 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { errorToast, formatDate, getUserNameInitials, parseTimestampDate } from '@/utils/helpers';
+import {
+  calculateTablePaginationEnd,
+  calculateTablePaginationStart,
+  errorToast,
+  errorWrapper,
+  formatDate,
+  getUserNameInitials,
+  parseTimestampDate,
+} from '@/utils/helpers';
 import { Trash2 } from 'lucide-react';
-import { useQuery } from '@apollo/client/react';
+import { useMutation, useQuery } from '@apollo/client/react';
 import type { ICoupon } from '@gorent/shared';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-// import { toast } from 'sonner';
+import { toast } from 'sonner';
 import { GET_ALL_COUPONS } from '@/graphql/queries/coupon.queries';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { CouponDialog } from './CouponDialog';
+import { DELETE_COUPON_MUTATION } from '@/graphql/mutations/coupon.mutation';
+import CustomPagination from '@/components/layout/CustomPagination';
 
 function ListCoupon() {
   const params = useParams();
+  const [searchParams] = useSearchParams();
+  const page = Number(searchParams.get('page')) || 1;
+
   const {
     error,
     data,
     loading,
     refetch: refetchCoupons,
   } = useQuery<{
-    getAllCoupons: ICoupon[];
+    getAllCoupons: { coupons: ICoupon[]; pagination: { resPerPage: number; totalCount: number } };
   }>(GET_ALL_COUPONS, {
     variables: {
       carId: params.id || null,
+      page,
     },
   });
 
@@ -40,21 +61,22 @@ function ListCoupon() {
     errorToast(error);
   }
 
-  const coupons = data?.getAllCoupons || [];
+  const coupons = data?.getAllCoupons?.coupons || [];
+  const pagination = data?.getAllCoupons?.pagination as { resPerPage: number; totalCount: number };
 
-  // const [deleteCoupon, { loading: deleteLoading }] = useMutation(DELETE_FAQ_MUTATION, {
-  //   onCompleted: () => {
-  //     refetchCoupons();
-  //     toast.success('FAQ Deleted Successfully.');
-  //   },
-  // });
+  const [deleteCoupon, { loading: deleteLoading }] = useMutation(DELETE_COUPON_MUTATION, {
+    onCompleted: () => {
+      refetchCoupons();
+      toast.success('Coupon Deleted Successfully.');
+    },
+  });
 
-  // const deleteCouponHandler = async (faqId: string) => {
-  //   await errorWrapper(async () => {
-  //     await deleteFaq({ variables: { faqId } });
-  //     refetchCoupons();
-  //   });
-  // };
+  const deleteCouponHandler = async (couponId: string) => {
+    await errorWrapper(async () => {
+      await deleteCoupon({ variables: { couponId } });
+      refetchCoupons();
+    });
+  };
 
   return (
     <AdminLayout>
@@ -171,8 +193,8 @@ function ListCoupon() {
                                 className='ms-2'
                                 variant='destructive'
                                 size='icon'
-                                // disabled={deleteLoading}
-                                // onClick={() => deleteFaqHandler(faq?.id)}
+                                disabled={deleteLoading}
+                                onClick={() => deleteCouponHandler(coupon?.id)}
                               >
                                 <Trash2 className='h-4 w-4' />
                               </Button>
@@ -189,9 +211,26 @@ function ListCoupon() {
                     </TableBody>
                   </Table>
                 </CardContent>
+                {pagination?.totalCount > 0 && (
+                  <CardFooter>
+                    <div className='text-xs text-muted-foreground'>
+                      Showing {calculateTablePaginationStart(page, pagination?.resPerPage)}-
+                      {calculateTablePaginationEnd(
+                        page,
+                        pagination?.resPerPage,
+                        pagination?.totalCount,
+                      )}{' '}
+                      of <strong>{pagination?.totalCount}</strong> Coupons
+                    </div>
+                  </CardFooter>
+                )}
               </Card>
             </main>
           </div>
+          <CustomPagination
+            totalCount={pagination?.totalCount}
+            resPerPage={pagination?.resPerPage}
+          />
         </div>
       )}
     </AdminLayout>
