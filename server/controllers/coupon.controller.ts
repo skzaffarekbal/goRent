@@ -2,10 +2,21 @@ import catchAsyncErrors from '../middlewares/catchAsyncErrors';
 import Car from '../models/car.model';
 import Coupon from '../models/coupon.model';
 import { CouponInput } from '../types/coupon.types';
+import APIFilters from '../utils/apiFilters';
 
-export const getAllCoupons = catchAsyncErrors(async (carId?: string | null) => {
-  const coupons = await Coupon.find(carId ? { car: carId } : {}).populate('car user');
-  return coupons;
+export const getAllCoupons = catchAsyncErrors(async (carId?: string | null, page: number = 1) => {
+  const resPerPage = 3;
+  const apiFilter = new APIFilters(Coupon)
+    .filters(carId ? { car: carId } : {})
+    .populate('car user');
+
+  let coupons = await apiFilter.model;
+  const totalCount = coupons.length;
+
+  apiFilter.pagination(page, resPerPage);
+  coupons = await apiFilter.model.clone();
+
+  return { coupons, pagination: { totalCount, resPerPage } };
 });
 
 export const createCoupon = catchAsyncErrors(async (couponInput: CouponInput, userId: string) => {
@@ -14,4 +25,17 @@ export const createCoupon = catchAsyncErrors(async (couponInput: CouponInput, us
 
   const coupon = await Coupon.create({ ...couponInput, user: userId });
   return coupon;
+});
+
+export const updateCoupon = catchAsyncErrors(async (couponInput: CouponInput, couponId: string) => {
+  const coupon = await Coupon.findByIdAndUpdate(couponId, couponInput, { new: true });
+  if (!coupon) throw new Error('Coupon not found');
+  return coupon;
+});
+
+export const deleteCoupon = catchAsyncErrors(async (couponId: string) => {
+  const coupon = await Coupon.findById(couponId);
+  if (!coupon) throw new Error('Coupon not found');
+  await coupon.deleteOne();
+  return true;
 });
