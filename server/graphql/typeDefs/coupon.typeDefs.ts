@@ -18,11 +18,11 @@ export const couponTypeDefs = gql`
     code: String!
     discountPercent: Int!
     expiry: String!
-    carId: String!
+    car: String!
   }
 
   type Query {
-    getAllCoupons(carId: String!): [Coupon]
+    getAllCoupons(carId: String): [Coupon]
   }
 
   type Mutation {
