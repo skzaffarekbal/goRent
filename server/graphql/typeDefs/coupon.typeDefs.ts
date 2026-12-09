@@ -13,19 +13,26 @@ export const couponTypeDefs = gql`
     updatedAt: String
   }
 
+  type CouponResponse {
+    coupons: [Coupon]
+    pagination: Pagination
+  }
+
   input CouponInput {
     name: String!
     code: String!
     discountPercent: Int!
     expiry: String!
-    car: String!
+    car: String
   }
 
   type Query {
-    getAllCoupons(carId: String): [Coupon]
+    getAllCoupons(carId: String, page: Int): CouponResponse
   }
 
   type Mutation {
     createCoupon(couponInput: CouponInput!): Coupon
+    updateCoupon(couponInput: CouponInput!, couponId: String!): Coupon
+    deleteCoupon(couponId: String!): Boolean
   }
 `;
