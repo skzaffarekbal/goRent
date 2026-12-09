@@ -1,4 +1,4 @@
-import { CarFront, CircleHelp, Home, ShoppingCart, Star, User } from 'lucide-react';
+import { CarFront, CircleHelp, Home, ShoppingCart, Star, Tag, User } from 'lucide-react';
 
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
@@ -39,6 +39,11 @@ const AdminLayout = ({ children }: Props) => {
       url: '/admin/faqs',
       icon: <CircleHelp className='h-5 w-5' />,
     },
+    {
+      name: 'Coupons',
+      url: '/admin/coupons',
+      icon: <Tag className='h-5 w-5' />,
+    },
   ];
 
   const location = useLocation();
@@ -59,7 +64,8 @@ const AdminLayout = ({ children }: Props) => {
                   key={item.url}
                   to={item.url}
                   className={
-                    activeMenuItem?.includes(item.url)
+                    (activeMenuItem?.includes(item.url) && item.name !== 'Coupons') ||
+                    (activeMenuItem === '/admin/coupons' && item.name === 'Coupons')
                       ? 'flex items-center gap-3 rounded-lg px-3 py-2 bg-muted text-primary transition-all hover:text-primary'
                       : `flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary`
                   }

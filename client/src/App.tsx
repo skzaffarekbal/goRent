@@ -23,6 +23,7 @@ import ListBookings from './components/admin/booking/ListBookings';
 import ListUsers from './components/admin/user/ListUsers';
 import ListReview from './components/admin/review/ListReview';
 import ListFaq from './components/admin/faq/ListFaq';
+import ListCoupon from './components/admin/coupon/ListCoupon';
 
 function App() {
   return (
@@ -142,6 +143,15 @@ function App() {
           element={
             <ProtectedRoute requiredRoles={['admin']}>
               <ListFaq />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path='/admin/coupons/:id?'
+          element={
+            <ProtectedRoute requiredRoles={['admin']}>
+              <ListCoupon />
             </ProtectedRoute>
           }
         />
