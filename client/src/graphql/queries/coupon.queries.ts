@@ -1,8 +1,8 @@
 import gql from 'graphql-tag';
 
 export const GET_ALL_COUPONS = gql`
-query GetAllCoupons($carId: String, $page: Int) {
-  getAllCoupons(carId: $carId , page: $page) {
+query GetAllCoupons($carId: String, $page: Int, $query: String) {
+  getAllCoupons(carId: $carId , page: $page, query: $query) {
     pagination {
       totalCount
       resPerPage
