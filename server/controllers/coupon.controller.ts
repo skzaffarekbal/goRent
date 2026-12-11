@@ -4,20 +4,23 @@ import Coupon from '../models/coupon.model';
 import { CouponInput } from '../types/coupon.types';
 import APIFilters from '../utils/apiFilters';
 
-export const getAllCoupons = catchAsyncErrors(async (carId?: string | null, page: number = 1) => {
-  const resPerPage = 3;
-  const apiFilter = new APIFilters(Coupon)
-    .filters(carId ? { car: carId } : {})
-    .populate('car user');
+export const getAllCoupons = catchAsyncErrors(
+  async (carId?: string | null, page: number = 1, query: string = '') => {
+    const resPerPage = 3;
+    const apiFilter = new APIFilters(Coupon)
+      .search(query)
+      .filters(carId ? { car: carId } : {})
+      .populate('car user');
 
-  let coupons = await apiFilter.model;
-  const totalCount = coupons.length;
+    let coupons = await apiFilter.model;
+    const totalCount = coupons.length;
 
-  apiFilter.pagination(page, resPerPage);
-  coupons = await apiFilter.model.clone();
+    apiFilter.pagination(page, resPerPage);
+    coupons = await apiFilter.model.clone();
 
-  return { coupons, pagination: { totalCount, resPerPage } };
-});
+    return { coupons, pagination: { totalCount, resPerPage } };
+  },
+);
 
 export const createCoupon = catchAsyncErrors(async (couponInput: CouponInput, userId: string) => {
   const car = await Car.findById(couponInput.car);

@@ -9,8 +9,10 @@ import { CouponInput } from '../../types/coupon.types';
 
 export const couponResolvers = {
   Query: {
-    getAllCoupons: async (_: any, { carId, page }: { carId?: string | null; page: number }) =>
-      getAllCoupons(carId, page),
+    getAllCoupons: async (
+      _: any,
+      { carId, page, query }: { carId?: string | null; page: number; query?: string },
+    ) => getAllCoupons(carId, page, query),
   },
   Mutation: {
     createCoupon: async (
