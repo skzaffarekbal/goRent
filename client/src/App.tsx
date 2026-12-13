@@ -24,6 +24,7 @@ import ListUsers from './components/admin/user/ListUsers';
 import ListReview from './components/admin/review/ListReview';
 import ListFaq from './components/admin/faq/ListFaq';
 import ListCoupon from './components/admin/coupon/ListCoupon';
+import NotFound from './components/layout/NotFound';
 
 function App() {
   return (
@@ -155,6 +156,8 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        <Route path='*' element={<NotFound />} />
       </Routes>
       <Footer />
     </BrowserRouter>
