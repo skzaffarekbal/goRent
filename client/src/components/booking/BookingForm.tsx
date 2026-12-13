@@ -5,7 +5,7 @@ import { Label } from '../ui/label';
 import { Textarea } from '../ui/textarea';
 import { DropdownMenuSeparator } from '../ui/dropdown-menu';
 import { MoveRight } from 'lucide-react';
-// import CouponCard from '../coupon/CouponCard';
+import CouponCard from '../coupon/CouponCard';
 import { AlertMessage } from '../layout/AlertMessage';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useReactiveVar } from '@apollo/client/react';
@@ -36,30 +36,33 @@ export function BookingForm({ carId, rentPerDay = 0, disableDates }: Props) {
   const user = useReactiveVar(userVar);
   const navigate = useNavigate();
 
-  const [daysOfRent, setDaysOfRent] = useState<number>(0);
-  const [isAvailable, setIsAvailable] = useState<boolean | null>(null);
+  const [daysOfRent, setDaysOfRent] = useState<number>(1);
+  const [isAvailable, setIsAvailable] = useState<boolean | null>(
+    disableDates?.includes(new Date().setHours(0, 0, 0, 0).toString()) ? false : true,
+  );
   const [additionalNote, setAdditionalNote] = useState<string>('');
   const [customer, setCustomer] = useState<{ name: string; email: string; phone: string }>({
     name: user?.name || '',
     email: user?.email || '',
     phone: user?.phone || '',
   });
+  const [couponDiscount, setCouponDiscount] = useState<number>(0);
   const [amount, setAmount] = useState<{
     rent: number;
     discount: number;
     tax: number;
     total: number;
-  }>({
-    rent: 0,
-    discount: 0,
-    tax: 0,
-    total: 0,
-  });
+  }>(calculateAmount(rentPerDay, daysOfRent, couponDiscount));
 
   const [dates, setDates] = useState<DateRange | undefined>({
     from: new Date(),
     to: new Date(),
   });
+
+  const updateCouponDiscount = (discount: number) => {
+    setCouponDiscount(discount);
+    setAmount(calculateAmount(rentPerDay, daysOfRent, discount));
+  };
 
   const [createBooking, { loading }] = useMutation<{ createBooking: IBooking }>(
     CREATE_BOOKING_MUTATION,
@@ -87,7 +90,7 @@ export function BookingForm({ carId, rentPerDay = 0, disableDates }: Props) {
     const daysOfRent =
       differenceInDays(date.to?.setHours(0, 0, 0, 0), date.from?.setHours(0, 0, 0, 0)) + 1;
     setDaysOfRent(daysOfRent);
-    setAmount(calculateAmount(rentPerDay, daysOfRent));
+    setAmount(calculateAmount(rentPerDay, daysOfRent, couponDiscount));
   };
 
   const newBookingHandler = async () => {
@@ -189,7 +192,7 @@ export function BookingForm({ carId, rentPerDay = 0, disableDates }: Props) {
         </CardContent>
       </Card>
 
-      {/* <CouponCard /> */}
+      <CouponCard onCouponChange={(discount) => updateCouponDiscount(discount)} />
 
       <Card className='mt-5'>
         <CardHeader>
@@ -211,7 +214,17 @@ export function BookingForm({ carId, rentPerDay = 0, disableDates }: Props) {
 
               <div className='flex justify-between'>
                 <p className='text-md'>Total Rent:</p>
-                <p className='font-bold'>${amount?.rent?.toFixed(2)}</p>
+                <p className='font-bold'>
+                  {/* ${amount?.rent?.toFixed(2)} */}
+                  {couponDiscount > 0 ? (
+                    <>
+                      <span className='line-through me-2'>${amount?.rent?.toFixed(2)}</span>$
+                      {(amount?.rent - amount?.discount).toFixed(2)}
+                    </>
+                  ) : (
+                    <>${amount?.rent?.toFixed(2)}</>
+                  )}
+                </p>
               </div>
 
               <div className='flex justify-between'>

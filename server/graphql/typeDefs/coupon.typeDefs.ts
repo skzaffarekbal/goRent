@@ -28,6 +28,7 @@ export const couponTypeDefs = gql`
 
   type Query {
     getAllCoupons(carId: String, page: Int, query: String): CouponResponse
+    getCoupon(couponCode: String!, carId: String!): Coupon
   }
 
   type Mutation {

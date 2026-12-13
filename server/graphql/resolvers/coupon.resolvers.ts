@@ -3,6 +3,7 @@ import {
   createCoupon,
   deleteCoupon,
   getAllCoupons,
+  getCoupon,
   updateCoupon,
 } from '../../controllers/coupon.controller';
 import { CouponInput } from '../../types/coupon.types';
@@ -13,6 +14,8 @@ export const couponResolvers = {
       _: any,
       { carId, page, query }: { carId?: string | null; page: number; query?: string },
     ) => getAllCoupons(carId, page, query),
+    getCoupon: async (_: any, { couponCode, carId }: { couponCode: string; carId: string }) =>
+      getCoupon(couponCode, carId),
   },
   Mutation: {
     createCoupon: async (

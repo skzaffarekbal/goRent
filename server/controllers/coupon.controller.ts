@@ -42,3 +42,13 @@ export const deleteCoupon = catchAsyncErrors(async (couponId: string) => {
   await coupon.deleteOne();
   return true;
 });
+
+export const getCoupon = catchAsyncErrors(async (couponCode: string, carId: string) => {
+  const coupon = await Coupon.findOne({ code: couponCode, car: carId });
+  if (!coupon) throw new Error('Coupon not found');
+
+  const isCouponExpired = new Date(coupon.expiry) < new Date();
+  if (isCouponExpired) throw new Error('Coupon has expired');
+
+  return coupon;
+});
