@@ -26,6 +26,7 @@ import { Skeleton } from '../ui/skeleton';
 import UserMobileMenu from '../mobile-menu/UserMobileMenu';
 import { getUserNameInitials } from '@/utils/helpers';
 import AdminMobileMenu from '../mobile-menu/AdminMobileMenu';
+import { ModeToggle } from '../theme/ModeToggle';
 
 const Header = () => {
   const navigate = useNavigate();
@@ -62,6 +63,7 @@ const Header = () => {
         <span className='text-lg font-semibold'>GoRent</span>
       </Link>
       <div className='hidden lg:flex gap-4 mr-1'>
+        <ModeToggle />
         {!currentUser && !loading && (
           <Button className='mb-2' asChild>
             <Link to='/login'>Login</Link>
@@ -113,7 +115,9 @@ const Header = () => {
           </SheetHeader>
           <div className='grid w-[250px] p-4'>
             <div className='flex items-center mb-3'>
-              <span className='me-4'></span>
+              <span className='me-4'>
+                <ModeToggle />
+              </span>
               {!currentUser && !loading && (
                 <Button asChild>
                   <Link to='/login'>Login</Link>
