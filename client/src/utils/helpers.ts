@@ -37,10 +37,14 @@ export const getUserNameInitials = (fullname?: string) => {
     .toUpperCase();
 };
 
-export const calculateAmount = (rentPerDay: number, daysOfRent: number) => {
+export const calculateAmount = (
+  rentPerDay: number,
+  daysOfRent: number,
+  couponDiscount: number = 0,
+) => {
   const rent = rentPerDay * daysOfRent;
   const tax = rent * 0.15;
-  const discount = 0;
+  const discount = rent * (couponDiscount / 100);
   const total = rent + tax - discount;
 
   return { rent, tax, discount, total };

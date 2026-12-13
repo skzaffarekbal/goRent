@@ -33,3 +33,15 @@ query GetAllCoupons($carId: String, $page: Int, $query: String) {
   }
 }
 `;
+
+export const GET_COUPON_DETAILS = gql`
+query GetCoupon($couponCode: String!, $carId: String!) {
+  getCoupon(couponCode: $couponCode, carId: $carId) {
+    id
+    name
+    code
+    discountPercent
+    expiry
+  }
+}
+`;
