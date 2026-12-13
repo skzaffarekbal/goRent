@@ -5,12 +5,15 @@ import App from './App.tsx';
 import { ApolloProvider } from '@apollo/client/react';
 import client from './apollo/apolloClient';
 import { Toaster } from 'sonner';
+import { ThemeProvider } from './components/theme/ThemeProvider';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Toaster />
-    <ApolloProvider client={client}>
-      <App />
-    </ApolloProvider>
+    <ThemeProvider defaultTheme='light' storageKey='vite-ui-theme'>
+      <ApolloProvider client={client}>
+        <App />
+      </ApolloProvider>
+    </ThemeProvider>
   </StrictMode>,
 );
