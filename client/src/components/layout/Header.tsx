@@ -56,7 +56,7 @@ const Header = () => {
   };
 
   return (
-    <div className='flex items-center justify-between px-5 py-2 bg-white dark:bg-gray-800 border'>
+    <div className='flex items-center justify-between px-5 py-2 dark:bg-gray-950 border'>
       <Link to='/' className='flex items-center gap-0'>
         {/* <CarTaxiFront className='h-8 w-8' /> */}
         <img src='/go-rent-car-logo.svg' className='h-10 w-10 object-contain' alt='logo' />
@@ -113,7 +113,7 @@ const Header = () => {
           <SheetHeader>
             <SheetDescription />
           </SheetHeader>
-          <div className='grid w-[250px] p-4'>
+          <div className='grid w-62.5 p-4'>
             <div className='flex items-center mb-3'>
               <span className='me-4'>
                 <ModeToggle />

@@ -74,11 +74,11 @@ const CarDetails = () => {
                         numberOfStars={5}
                         size={4}
                       />
-                      <p className='ms-2 text-sm font-bold text-gray-900 dark:text-white'>
+                      <p className='ms-2 text-sm font-bold dark:text-white'>
                         {car?.ratings?.value}
                       </p>
-                      <span className='w-1 h-1 mx-1.5 bg-gray-500 rounded-full dark:bg-gray-400'></span>
-                      <p className='text-sm font-medium text-gray-900 underline hover:no-underline dark:text-white'>
+                      <span className='w-1 h-1 mx-1.5 rounded-full dark:bg-gray-400'></span>
+                      <p className='text-sm font-medium underline hover:no-underline dark:text-white'>
                         {car?.ratings?.count || 'No'} reviews
                       </p>
                     </div>
