@@ -59,7 +59,16 @@ const Header = () => {
     <div className='flex items-center justify-between px-5 py-2 dark:bg-gray-950 border'>
       <Link to='/' className='flex items-center gap-0'>
         {/* <CarTaxiFront className='h-8 w-8' /> */}
-        <img src='/go-rent-car-logo.svg' className='h-10 w-10 object-contain' alt='logo' />
+        <img
+          src='/go-rent-car-logo.svg'
+          className='h-10 w-10 object-contain block dark:hidden'
+          alt='logo'
+        />
+        <img
+          src='/go-rent-car-logo-light.svg'
+          className='h-8 w-8 object-contain hidden dark:block'
+          alt='logo'
+        />
         <span className='text-lg font-semibold'>GoRent</span>
       </Link>
       <div className='hidden lg:flex gap-4 mr-1'>
