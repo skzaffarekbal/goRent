@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer className='dark bg-gray-900 text-gray-200 py-6'>
+    <footer className='dark bg-gray-950 text-gray-200 py-6'>
       <div className='container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between'>
         <div className='text-center md:text-left mb-4 md:mb-0'>
           <p className='text-sm'>© 2026 GoRent. All rights reserved.</p>

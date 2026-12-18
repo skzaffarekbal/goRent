@@ -9,7 +9,7 @@ import { StarRating } from '@/components/ui/star-rating';
 const CardItem = ({ car }: { car: ICar }) => {
   return (
     <Card className='m-2 my-4'>
-      <div className='flex items-center bg-white rounded-lg'>
+      <div className='flex items-center dark:bg-gray-950 rounded-lg'>
         <div className='w-48 h-48'>
           {car?.images[0] ? (
             <img
@@ -24,17 +24,17 @@ const CardItem = ({ car }: { car: ICar }) => {
         </div>
         <div className='px-3 flex-1'>
           <Link to={`/car/${car.id}`}>
-            <h3 className='text-2xl font-bold text-gray-900'>{car?.name}</h3>
+            <h3 className='text-2xl font-bold dark:text-white'>{car?.name}</h3>
           </Link>
           <div className='mt-1 mb-3'>
-            <Badge variant='outline' className='text-gray-600'>
+            <Badge variant='outline' className='dark:text-gray-400'>
               <CircleDot className='h-2 w-2 me-1' />
               {car?.category}
             </Badge>
-            <Badge variant='outline' className='ms-2 text-gray-600'>
+            <Badge variant='outline' className='ms-2 dark:text-gray-400'>
               <CircleDot className='h-2 w-2 me-1' /> {car?.fuelType}
             </Badge>
-            <Badge variant='outline' className='ms-2 text-gray-600'>
+            <Badge variant='outline' className='ms-2 dark:text-gray-400'>
               <CircleDot className='h-2 w-2 me-1' /> {car?.transmission}
             </Badge>
           </div>
@@ -46,18 +46,16 @@ const CardItem = ({ car }: { car: ICar }) => {
               numberOfStars={5}
               size={3}
             />
-            <p className='ms-2 text-sm font-bold text-gray-900 dark:text-white'>
-              {car?.ratings?.value}
-            </p>
-            <span className='w-1 h-1 mx-1.5 bg-gray-500 rounded-full dark:bg-gray-400'></span>
-            <p className='text-sm font-medium text-gray-900 underline hover:no-underline dark:text-white'>
+            <p className='ms-2 text-sm font-bold dark:text-white'>{car?.ratings?.value}</p>
+            <span className='w-1 h-1 mx-1.5 rounded-full dark:bg-gray-400'></span>
+            <p className='text-sm font-medium underline hover:no-underline dark:text-white'>
               {car?.ratings?.count || 'No'} reviews
             </p>
           </div>
           <div className='flex items-center justify-between mt-6'>
-            <span className='text-xl font-bold text-gray-900'>
+            <span className='text-xl font-bold dark:text-white'>
               ${car?.rentPerDay}{' '}
-              <p className='text-xs font-thin text-gray-700 ms-1'>rent per day</p>
+              <p className='text-xs font-thin dark:text-gray-400 ms-1'>rent per day</p>
             </span>
             <Button size='sm' className='px-4' asChild>
               <Link to={`/car/${car.id}`}>

@@ -82,7 +82,7 @@ const Search = () => {
           alt='banner'
           width='1920'
           height='1080'
-          className='h-full w-full object-cover dark:brightness-[0.2] dark:grayscale opacity-70'
+          className='h-full w-full object-cover dark:brightness-[0.5] opacity-70'
         />
       </div>
     </div>
