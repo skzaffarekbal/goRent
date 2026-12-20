@@ -3,6 +3,7 @@ import catchAsyncErrors from '../middlewares/catchAsyncErrors';
 import Booking from '../models/booking.model';
 import { BookingInput } from '../types/booking.types';
 import APIFilters from '../utils/apiFilters';
+import { pubsub } from '../apollo/pubsub';
 
 export const getAllBookings = catchAsyncErrors(async (page: string | number, query: string) => {
   const resPerPage = 3;
@@ -19,6 +20,14 @@ export const getAllBookings = catchAsyncErrors(async (page: string | number, que
 
 export const createBooking = catchAsyncErrors(async (bookingInput: any, userId: string) => {
   const newBooking = await Booking.create({ ...bookingInput, user: userId });
+  await newBooking.populate('car');
+  pubsub.publish('NEW_BOOKING', {
+    newBookingAlert: {
+      message: 'Booking created',
+      car: (newBooking?.car as { name?: string })?.name,
+      amount: newBooking?.amount?.total,
+    },
+  });
   return newBooking;
 });
 

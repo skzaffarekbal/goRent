@@ -10,8 +10,14 @@ import {
   updateBooking,
 } from '../../controllers/booking.controller';
 import { BookingInput } from '../../types/booking.types';
+import { pubsub } from '../../apollo/pubsub';
 
 export const bookingResolvers = {
+  Subscription: {
+    newBookingAlert: {
+      subscribe: () => pubsub.asyncIterableIterator('NEW_BOOKING'),
+    },
+  },
   Query: {
     getAllBookings: (_: any, { page, query }: { page: number; query: string }) =>
       getAllBookings(page, query),
