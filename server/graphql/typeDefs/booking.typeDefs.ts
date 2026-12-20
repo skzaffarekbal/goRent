@@ -69,6 +69,12 @@ export const bookingTypeDefs = gql`
     totalPendingBookings: Int
   }
 
+  type NewBookingAlert {
+    message: String!
+    car: String!
+    amount: Float!
+  }
+
   input CustomerInput {
     name: String!
     phone: String!
@@ -101,6 +107,10 @@ export const bookingTypeDefs = gql`
 
   input UpdateBookingInput {
     paymentInfo: PaymentInfoInput
+  }
+
+  type Subscription {
+    newBookingAlert: NewBookingAlert
   }
 
   type Query {

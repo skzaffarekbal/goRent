@@ -25,8 +25,32 @@ import ListReview from './components/admin/review/ListReview';
 import ListFaq from './components/admin/faq/ListFaq';
 import ListCoupon from './components/admin/coupon/ListCoupon';
 import NotFound from './components/layout/NotFound';
+import { useReactiveVar, useSubscription } from '@apollo/client/react';
+import { NEW_BOOKING_SUBSCRIPTION } from './graphql/subscriptions/booking.subscriptions';
+import { userVar } from './apollo/apollo-vars';
+import { useEffect } from 'react';
+import { toast } from 'sonner';
 
 function App() {
+  const { data, error } = useSubscription<{
+    newBookingAlert: {
+      amount: number;
+      car: string;
+      message: string;
+    };
+  }>(NEW_BOOKING_SUBSCRIPTION);
+  const loginUser = useReactiveVar(userVar);
+
+  console.log(error);
+
+  useEffect(() => {
+    if (loginUser?.role?.includes('admin') && data?.newBookingAlert) {
+      toast.info(`New Booking Worth : $${data.newBookingAlert.amount}`, {
+        description: `${data.newBookingAlert.car} has been booked!`,
+      });
+    }
+  }, [data, loginUser]);
+
   return (
     <BrowserRouter>
       <Header />
