@@ -23,14 +23,14 @@ app.get('/', (req, res) => {
   res.send('Hello World!');
 });
 
-const PORT = process.env.PORT || 4000;
+// const PORT = process.env.PORT || 4000;
 
 async function startServer() {
   try {
     await startApolloServer(app);
-    app.listen(PORT, () => {
-      console.log(`Server started on port ${PORT} at http://localhost:${PORT}`);
-    });
+    // app.listen(PORT, () => {
+    //   console.log(`Server started on port ${PORT} at http://localhost:${PORT}`);
+    // });
   } catch (error) {
     console.error('Error starting server:', error);
     process.exit(1);
