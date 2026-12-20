@@ -202,11 +202,11 @@ const Invoice = () => {
                 </tr>
                 <tr>
                   <td colSpan={2}>DISCOUNT</td>
-                  <td>${booking?.amount?.discount}</td>
+                  <td>-${booking?.amount?.discount}</td>
                 </tr>
                 <tr>
                   <td colSpan={2}>TAX 15%</td>
-                  <td>${booking?.amount?.tax}</td>
+                  <td>+${booking?.amount?.tax}</td>
                 </tr>
                 <tr>
                   <td colSpan={2}></td>

@@ -137,12 +137,12 @@ const PaymentMethod = () => {
 
                 <div className='flex justify-between'>
                   <p className='text-md'>Discount:</p>
-                  <p className='font-bold'>${booking?.amount?.discount?.toFixed(2)}</p>
+                  <p className='font-bold'>-${booking?.amount?.discount?.toFixed(2)}</p>
                 </div>
 
                 <div className='flex justify-between'>
                   <p className='text-md'>Tax (15%):</p>
-                  <p className='font-bold'>${booking?.amount?.tax?.toFixed(2)}</p>
+                  <p className='font-bold'>+${booking?.amount?.tax?.toFixed(2)}</p>
                 </div>
                 <DropdownMenuSeparator />
 
