@@ -7,6 +7,9 @@ import jwt from 'jsonwebtoken';
 import User from '../models/user.model';
 import { applyMiddleware } from 'graphql-middleware';
 import { permissions } from '../middlewares/permissions';
+import { createServer } from 'node:http';
+import { WebSocketServer } from 'ws';
+import { useServer } from 'graphql-ws/use/ws';
 
 import { carTypeDefs } from '../graphql/typeDefs/car.typeDefs';
 import { carResolvers } from '../graphql/resolvers/car.resolvers';
@@ -55,8 +58,31 @@ export async function startApolloServer(app: Application) {
 
   const schemaWithMiddleware = applyMiddleware(schema, permissions);
 
+  const httpServer = createServer(app);
+  const wsServer = new WebSocketServer({
+    server: httpServer,
+    path: '/graphql',
+  });
+  const serverCleanup = useServer(
+    {
+      schema: schemaWithMiddleware,
+    },
+    wsServer,
+  );
+
   const apolloServer = new ApolloServer({
     schema: schemaWithMiddleware,
+    plugins: [
+      {
+        async serverWillStart() {
+          return {
+            async drainServer() {
+              await serverCleanup.dispose();
+            },
+          };
+        },
+      },
+    ],
   });
 
   await apolloServer.start();
@@ -104,5 +130,10 @@ export async function startApolloServer(app: Application) {
     }
 
     return res.status(200).json({ success: true });
+  });
+
+  const PORT = process.env.PORT || 4000;
+  httpServer.listen(PORT, () => {
+    console.log(`Server started on port ${PORT} at http://localhost:${PORT}`);
   });
 }
