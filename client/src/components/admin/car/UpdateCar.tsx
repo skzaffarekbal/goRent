@@ -597,7 +597,7 @@ const UpdateCar = () => {
                           </div>
                         </div>
 
-                        {car?.images?.length > 0 && (
+                        {car?.images?.length ? (
                           <div className='mt-20'>
                             <Label className=''>Car Images</Label>
                             <div className='grid gap-2 mt-2'>
@@ -629,6 +629,8 @@ const UpdateCar = () => {
                               </div>
                             </div>
                           </div>
+                        ) : (
+                          ''
                         )}
                       </CardContent>
                     </Card>

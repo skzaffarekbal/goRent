@@ -23,7 +23,7 @@ const ProtectedRoute = ({
     return <Navigate to='/login' replace />;
   }
 
-  if (requiredRoles && !requiredRoles.some((role: string) => user?.role.includes(role))) {
+  if (requiredRoles && !requiredRoles.some((role: string) => user?.role?.includes(role))) {
     return <Navigate to='/' replace />;
   }
 

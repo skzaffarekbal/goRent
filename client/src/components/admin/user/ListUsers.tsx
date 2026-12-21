@@ -156,14 +156,16 @@ function ListUsers() {
                           <TableCell className='font-medium'>{user?.email}</TableCell>
                           <TableCell className='font-medium'>{user?.phone}</TableCell>
                           <TableCell className='flex flex-col space-y-1'>
-                            {user?.role.map((role) => (
-                              <Badge
-                                key={role}
-                                variant={role === 'admin' ? 'destructive' : 'default'}
-                              >
-                                {role.toLocaleUpperCase()}
-                              </Badge>
-                            ))}
+                            {user?.role?.length
+                              ? user?.role?.map((role) => (
+                                  <Badge
+                                    key={role}
+                                    variant={role === 'admin' ? 'destructive' : 'default'}
+                                  >
+                                    {role.toLocaleUpperCase()}
+                                  </Badge>
+                                ))
+                              : ''}
                           </TableCell>
                           <TableCell>{parseTimestampDate(user?.createdAt.toString())}</TableCell>
                           <TableCell>

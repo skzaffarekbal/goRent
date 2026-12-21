@@ -37,7 +37,7 @@ export function FaqDialog({ updateFaqData, refetchFaqs }: Props) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isActive, setIsActive] = useState(updateFaqData?.isActive || false);
 
-  const form = useForm<CreateFaqInput>({
+  const form = useForm<z.input<typeof CreateFaqSchema>, unknown, CreateFaqInput>({
     resolver: zodResolver(CreateFaqSchema),
     defaultValues: updateFaqData ?? {
       question: '',

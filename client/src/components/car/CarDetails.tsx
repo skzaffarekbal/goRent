@@ -32,7 +32,7 @@ const CarDetails = () => {
     },
   });
 
-  const car: ICar = data?.getCarById;
+  const car: ICar | undefined = data?.getCarById;
   const bookedDates: string[] = data?.getCarBookedDates || [];
   const faqs: IFaq[] = data?.getAllFaqs || [];
 
@@ -40,7 +40,7 @@ const CarDetails = () => {
     return <LoadingSpinner fullScreen={true} size={60} />;
   }
 
-  if (error) {
+  if (error || !car) {
     return <NotFound />;
   }
 
