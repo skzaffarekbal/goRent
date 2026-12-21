@@ -78,7 +78,9 @@ const Dashboard = () => {
                   {loading ? (
                     <Skeleton className='h-8 w-full' />
                   ) : (
-                    formatAmountWithCommas(stats?.totalSales - stats?.totalCancelledAmount)
+                    formatAmountWithCommas(
+                      (stats?.totalSales || 0) - (stats?.totalCancelledAmount || 0),
+                    )
                   )}
                 </div>
                 <div className='text-lg font-bold'>
