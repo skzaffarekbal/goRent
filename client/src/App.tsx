@@ -1,35 +1,35 @@
-import { BrowserRouter } from 'react-router-dom';
-import { Routes } from 'react-router-dom';
-import { Route } from 'react-router-dom';
-import Home from '@/components/Home';
-import CarDetails from '@/components/car/CarDetails';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import Register from '@/components/auth/Register';
-import Login from '@/components/auth/Login';
-import Profile from '@/components/user/Profile';
-import Dashboard from '@/components/admin/Dashboard/Dashboard';
 import ProtectedRoute from '@/components/auth/ProtectedRoute';
-import ForgetPassword from '@/components/auth/ForgetPassword';
-import ResetPassword from '@/components/auth/ResetPassword';
-import PaymentMethod from './components/payment/PaymentMethod';
-import MyBookings from './components/booking/MyBookings';
-import Invoice from './components/Invoice/Invoice';
-import Search from './components/search/Search';
-import ListCars from './components/admin/car/ListCars';
-import NewCar from './components/admin/car/NewCar';
-import UpdateCar from './components/admin/car/UpdateCar';
-import ListBookings from './components/admin/booking/ListBookings';
-import ListUsers from './components/admin/user/ListUsers';
-import ListReview from './components/admin/review/ListReview';
-import ListFaq from './components/admin/faq/ListFaq';
-import ListCoupon from './components/admin/coupon/ListCoupon';
-import NotFound from './components/layout/NotFound';
+import LoadingSpinner from '@/components/layout/LoadingSpinner';
 import { useReactiveVar, useSubscription } from '@apollo/client/react';
 import { NEW_BOOKING_SUBSCRIPTION } from './graphql/subscriptions/booking.subscriptions';
 import { userVar } from './apollo/apollo-vars';
-import { useEffect } from 'react';
 import { toast } from 'sonner';
+
+const Home = lazy(() => import('@/components/Home'));
+const CarDetails = lazy(() => import('@/components/car/CarDetails'));
+const Register = lazy(() => import('@/components/auth/Register'));
+const Login = lazy(() => import('@/components/auth/Login'));
+const Profile = lazy(() => import('@/components/user/Profile'));
+const Dashboard = lazy(() => import('@/components/admin/Dashboard/Dashboard'));
+const ForgetPassword = lazy(() => import('@/components/auth/ForgetPassword'));
+const ResetPassword = lazy(() => import('@/components/auth/ResetPassword'));
+const PaymentMethod = lazy(() => import('./components/payment/PaymentMethod'));
+const MyBookings = lazy(() => import('./components/booking/MyBookings'));
+const Invoice = lazy(() => import('./components/Invoice/Invoice'));
+const Search = lazy(() => import('./components/search/Search'));
+const ListCars = lazy(() => import('./components/admin/car/ListCars'));
+const NewCar = lazy(() => import('./components/admin/car/NewCar'));
+const UpdateCar = lazy(() => import('./components/admin/car/UpdateCar'));
+const ListBookings = lazy(() => import('./components/admin/booking/ListBookings'));
+const ListUsers = lazy(() => import('./components/admin/user/ListUsers'));
+const ListReview = lazy(() => import('./components/admin/review/ListReview'));
+const ListFaq = lazy(() => import('./components/admin/faq/ListFaq'));
+const ListCoupon = lazy(() => import('./components/admin/coupon/ListCoupon'));
+const NotFound = lazy(() => import('./components/layout/NotFound'));
 
 function App() {
   const { data, error } = useSubscription<{
@@ -54,7 +54,8 @@ function App() {
   return (
     <BrowserRouter>
       <Header />
-      <Routes>
+      <Suspense fallback={<LoadingSpinner fullScreen={true} size={60} />}>
+        <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/car/:id' element={<CarDetails />} />
         <Route path='/search' element={<Search />} />
@@ -182,7 +183,8 @@ function App() {
         />
 
         <Route path='*' element={<NotFound />} />
-      </Routes>
+        </Routes>
+      </Suspense>
       <Footer />
     </BrowserRouter>
   );

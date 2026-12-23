@@ -8,8 +8,6 @@ import { GET_BOOKING_BY_ID } from '@/graphql/queries/booking.queries';
 import { errorToast, formatDate, parseTimestampDate } from '@/utils/helpers';
 import NotFound from '../layout/NotFound';
 import LoadingSpinner from '../layout/LoadingSpinner';
-import html2canvas from 'html2canvas-pro';
-import { jsPDF } from 'jspdf';
 import { useNavigate } from 'react-router-dom';
 
 const Invoice = () => {
@@ -22,12 +20,17 @@ const Invoice = () => {
 
   const booking = data?.getBookingById;
 
-  const handleInvoiceDownload = () => {
+  const handleInvoiceDownload = async () => {
     const input = document.getElementById('order_invoice');
     if (!input) {
       errorToast('Invoice not found');
       return;
     }
+
+    const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+      import('html2canvas-pro'),
+      import('jspdf'),
+    ]);
 
     html2canvas(input, {
       useCORS: true,
