@@ -4,12 +4,15 @@ import { DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import AdminLayout from '../AdminLayout';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { DateRange } from 'react-day-picker';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { CarDatePicker } from '@/components/booking/CarDatePicker';
 import { useQuery } from '@apollo/client/react';
 import { GET_DASHBOARD_STATS } from '@/graphql/queries/booking.queries';
 import { adjustDateToLocalTimeZone, errorToast, formatAmountWithCommas } from '@/utils/helpers';
-import { DashboardSalesChart } from './DashboardSalesChart';
+
+const DashboardSalesChart = lazy(() =>
+  import('./DashboardSalesChart').then((m) => ({ default: m.DashboardSalesChart })),
+);
 
 type DashboardStats = {
   sales: {
@@ -179,7 +182,9 @@ const Dashboard = () => {
           <DropdownMenuSeparator />
 
           {/* Dashboard Chart */}
-          <DashboardSalesChart data={stats?.sales || []} dates={dates} />
+          <Suspense fallback={<Skeleton className='h-87.5 w-full' />}>
+            <DashboardSalesChart data={stats?.sales || []} dates={dates} />
+          </Suspense>
         </main>
       </div>
     </AdminLayout>
