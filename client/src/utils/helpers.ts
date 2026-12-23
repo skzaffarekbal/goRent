@@ -159,7 +159,7 @@ export const formatAmountWithCommas = (amount: number | undefined | null) => {
     : '$0';
 };
 
-const RATING_BADGE_CLASSES = {
+const RATING_BADGE_CLASSES: Record<number, string> = {
   5.0: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30 dark:text-emerald-400',
   4.5: 'bg-green-500/10 text-green-700 border-green-500/30 dark:text-green-400',
   4.0: 'bg-lime-500/10 text-lime-700 border-lime-500/30 dark:text-lime-400',

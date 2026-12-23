@@ -31,7 +31,7 @@ const ListHomeCars = ({ cars, loading, pagination }: Props) => {
         </CardTitle>
         <div className='flex'>
           <Link to='/search' className='inline-block'>
-            <Button variant='ghost' className='px-1 '>
+            <Button variant='default' className='px-1 '>
               <ArrowLeftRight className='h-4 w-4 me-1' />
               Search cars within location/budget/dates
             </Button>
