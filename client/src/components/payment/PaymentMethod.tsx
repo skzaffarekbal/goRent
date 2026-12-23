@@ -34,7 +34,10 @@ const PaymentMethod = () => {
 
   const booking = data?.getBookingById;
 
-  const isFinalized = ['paid', 'cancelled'].includes(booking?.paymentInfo?.status);
+  const isFinalized =
+    booking?.paymentInfo?.status && ['paid', 'cancelled'].includes(booking?.paymentInfo?.status)
+      ? true
+      : false;
   const activePaymentMethod = isFinalized ? booking?.paymentInfo?.method : paymentMethod;
 
   const [updateBooking] = useMutation(UPDATE_BOOKING_MUTATION, {
@@ -48,10 +51,12 @@ const PaymentMethod = () => {
     },
   });
 
-  const [stripeCheckoutSession, { loading: checkoutLoading }] = useMutation(
+  const [stripeCheckoutSession, { loading: checkoutLoading }] = useMutation<{
+    stripeCheckoutSession: { url: string };
+  }>(
     STRIPE_CHECKOUT_SESSION_MUTATION,
     {
-      onCompleted: (data: { stripeCheckoutSession: { url: string } }) => {
+      onCompleted: (data) => {
         if (data.stripeCheckoutSession?.url) {
           window.location.href = data.stripeCheckoutSession.url;
         }
@@ -98,14 +103,16 @@ const PaymentMethod = () => {
           </h2>
           <div className='flex flex-col gap-0 bg-gray-100 w-full p-2 rounded-lg text-center'>
             <span className='text-sm text-gray-500'>
-              Booked on: {formatDate(booking?.createdAt, 'MMM dd, yyyy  hh:mm a')}
+              Booked on:{' '}
+              {booking?.createdAt ? formatDate(booking?.createdAt, 'MMM dd, yyyy  hh:mm a') : 'N/A'}
             </span>
             <span className='text-sm text-gray-500'>
-              Pick up at {formatDate(booking?.startDate, 'MMM dd, yyyy')} to{' '}
-              {formatDate(booking?.endDate, 'MMM dd, yyyy')}
+              Pick up at{' '}
+              {booking?.startDate ? formatDate(booking?.startDate, 'MMM dd, yyyy') : 'N/A'} to{' '}
+              {booking?.endDate ? formatDate(booking?.endDate, 'MMM dd, yyyy') : 'N/A'}
             </span>
           </div>
-          <CarImagesSlider images={booking?.car.images} />
+          <CarImagesSlider images={booking?.car.images || []} />
         </div>
       </div>
       <div className='flex md:flex-row flex-col gap-4 items-center md:items-stretch justify-center'>
@@ -185,7 +192,7 @@ const PaymentMethod = () => {
               </Label>
             </RadioGroup>
             {paymentMethod === 'cash' &&
-              !['paid', 'cancelled'].includes(booking.paymentInfo.status) && (
+              !['paid', 'cancelled'].includes(booking?.paymentInfo?.status || '') && (
                 <AlertMessage
                   title='Pay Cash within 6 hours'
                   description='Otherwise your booking will be removed.'
@@ -193,7 +200,7 @@ const PaymentMethod = () => {
                 />
               )}
             {paymentMethod === 'card' &&
-              !['paid', 'cancelled'].includes(booking.paymentInfo.status) && (
+              !['paid', 'cancelled'].includes(booking?.paymentInfo?.status || '') && (
                 <AlertMessage
                   title='Instant Confirmation'
                   description='Booking will be confirmed after payment'
@@ -201,7 +208,7 @@ const PaymentMethod = () => {
                 />
               )}
 
-            {booking.paymentInfo.status === 'paid' && (
+            {booking?.paymentInfo?.status === 'paid' && (
               <AlertMessage
                 title='Booking Confirmed'
                 description='Your booking has been confirmed'
@@ -209,7 +216,7 @@ const PaymentMethod = () => {
               />
             )}
 
-            {booking.paymentInfo.status === 'cancelled' && (
+            {booking?.paymentInfo?.status === 'cancelled' && (
               <AlertMessage
                 title='Booking Cancelled'
                 description='Your booking has been cancelled'
