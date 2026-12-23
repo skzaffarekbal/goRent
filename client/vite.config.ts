@@ -18,4 +18,30 @@ export default defineConfig({
   optimizeDeps: {
     include: ['@gorent/shared'],
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (
+              id.includes('/react/') ||
+              id.includes('/react-dom/') ||
+              id.includes('/react-router')
+            ) {
+              return 'vendor-react';
+            }
+            if (id.includes('@apollo/client') || id.includes('graphql')) {
+              return 'vendor-apollo';
+            }
+            if (id.includes('recharts')) {
+              return 'vendor-recharts';
+            }
+            if (id.includes('lucide-react')) {
+              return 'vendor-icons';
+            }
+          }
+        },
+      },
+    },
+  },
 });

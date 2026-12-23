@@ -53,7 +53,7 @@ export function DashboardSalesChart({ data, dates }: Props) {
         </div>
       </CardHeader>
       <CardContent className='px-2 pt-4 sm:px-6 sm:pt-6'>
-        <ChartContainer config={chartConfig} className='aspect-auto h-[250px] w-full'>
+        <ChartContainer config={chartConfig} className='aspect-auto h-62.5 w-full'>
           <AreaChart data={data}>
             <defs>
               <linearGradient id='fillBookings' x1='0' y1='0' x2='0' y2='1'>

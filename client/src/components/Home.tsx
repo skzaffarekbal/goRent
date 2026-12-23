@@ -4,10 +4,11 @@ import { useQuery } from '@apollo/client/react';
 import { GET_ALL_CARS } from '@/graphql/queries/car.queries';
 import type { ICar } from '@gorent/shared';
 import { useSearchParams } from 'react-router-dom';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { errorToast } from '@/utils/helpers';
-import HomeMap from './map/HomeMap';
 import LoadingSpinner from './layout/LoadingSpinner';
+
+const HomeMap = lazy(() => import('./map/HomeMap'));
 
 const Home = () => {
   const [lastError, setLastError] = useState<unknown>(null);
@@ -77,7 +78,11 @@ const Home = () => {
               <LoadingSpinner fullScreen={true} size={60} />
             </div>
           ) : (
-            location && <HomeMap cars={data?.getAllCars?.cars || []} />
+            location && (
+              <Suspense fallback={<LoadingSpinner size={40} />}>
+                <HomeMap cars={data?.getAllCars?.cars || []} />
+              </Suspense>
+            )
           )}
         </div>
         {/* Google Map Component */}
