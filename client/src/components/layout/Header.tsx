@@ -91,7 +91,7 @@ const Header = () => {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align='end'>
-              {currentUser?.role.includes('admin') && (
+              {currentUser?.role && currentUser?.role.includes('admin') && (
                 <Link to='/admin/dashboard'>
                   <DropdownMenuItem>Dashboard</DropdownMenuItem>
                 </Link>
@@ -152,7 +152,11 @@ const Header = () => {
                 {location.pathname.includes('/admin') ? (
                   <AdminMobileMenu />
                 ) : (
-                  <UserMobileMenu isAdmin={currentUser?.role.includes('admin')} />
+                  <UserMobileMenu
+                    isAdmin={
+                      currentUser?.role && currentUser?.role.includes('admin') ? true : false
+                    }
+                  />
                 )}
                 <DropdownMenuSeparator />
                 <Link

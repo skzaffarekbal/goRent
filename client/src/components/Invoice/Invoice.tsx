@@ -110,7 +110,10 @@ const Invoice = () => {
               <div id='invoice'>
                 <h1>INVOICE #</h1>
                 <p className='text-2xl mb-10'>{booking?.id}</p>
-                <div className='date'>Booking Date: {parseTimestampDate(booking?.createdAt)}</div>
+                <div className='date'>
+                  Booking Date:{' '}
+                  {booking?.createdAt ? parseTimestampDate(booking?.createdAt) : 'N/A'}
+                </div>
               </div>
             </div>
             <table style={{ border: 'none', borderSpacing: '0', padding: '0' }}>
@@ -118,7 +121,10 @@ const Invoice = () => {
                 <tr>
                   <th
                     className={
-                      ['cancelled'].includes(booking?.paymentInfo?.status) ? 'no-cancelled' : 'no'
+                      booking?.paymentInfo?.status &&
+                      ['cancelled'].includes(booking?.paymentInfo?.status)
+                        ? 'no-cancelled'
+                        : 'no'
                     }
                   >
                     CAR DETAILS
@@ -128,6 +134,7 @@ const Invoice = () => {
                   <th className='qty'>DAYS OF RENT</th>
                   <th
                     className={
+                      booking?.paymentInfo?.status &&
                       ['cancelled'].includes(booking?.paymentInfo?.status)
                         ? 'total-cancelled'
                         : 'total'
@@ -141,7 +148,10 @@ const Invoice = () => {
                 <tr>
                   <td
                     className={
-                      ['cancelled'].includes(booking?.paymentInfo?.status) ? 'no-cancelled' : 'no'
+                      booking?.paymentInfo?.status &&
+                      ['cancelled'].includes(booking?.paymentInfo?.status)
+                        ? 'no-cancelled'
+                        : 'no'
                     }
                   >
                     {booking?.car?.name}
@@ -150,6 +160,7 @@ const Invoice = () => {
                     <div>
                       <h3
                         className={
+                          booking?.paymentInfo?.status &&
                           ['cancelled'].includes(booking?.paymentInfo?.status)
                             ? 'time-cancelled'
                             : 'time'
@@ -157,11 +168,12 @@ const Invoice = () => {
                       >
                         Start Date:
                       </h3>
-                      {formatDate(booking?.startDate, 'MMM dd, yyyy')}
+                      {booking?.startDate ? formatDate(booking?.startDate, 'MMM dd, yyyy') : 'N/A'}
                     </div>
                     <div className='mt-5'>
                       <h3
                         className={
+                          booking?.paymentInfo?.status &&
                           ['cancelled'].includes(booking?.paymentInfo?.status)
                             ? 'time-cancelled'
                             : 'time'
@@ -169,13 +181,14 @@ const Invoice = () => {
                       >
                         End Date:
                       </h3>
-                      {formatDate(booking?.endDate, 'MMM dd, yyyy')}
+                      {booking?.endDate ? formatDate(booking?.endDate, 'MMM dd, yyyy') : 'N/A'}
                     </div>
                   </td>
                   <td className='unit'>${booking?.rentPerDay}</td>
                   <td className='qty'>{booking?.daysOfRent}</td>
                   <td
                     className={
+                      booking?.paymentInfo?.status &&
                       ['cancelled'].includes(booking?.paymentInfo?.status)
                         ? 'total-cancelled'
                         : 'total'
@@ -212,6 +225,7 @@ const Invoice = () => {
                   <td colSpan={2}></td>
                   <td
                     className={
+                      booking?.paymentInfo?.status &&
                       ['cancelled'].includes(booking?.paymentInfo?.status)
                         ? 'totalTd-cancelled'
                         : 'totalTd'
@@ -222,6 +236,7 @@ const Invoice = () => {
                   </td>
                   <td
                     className={
+                      booking?.paymentInfo?.status &&
                       ['cancelled'].includes(booking?.paymentInfo?.status)
                         ? 'totalTd-cancelled'
                         : 'totalTd'
