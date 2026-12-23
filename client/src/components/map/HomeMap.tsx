@@ -108,7 +108,7 @@ function HomeMap({ cars }: Props) {
     if (!coordinates || coordinates.length === 0) return;
 
     // 2. Helper function to handle center/bounds viewport
-    const updateViewport = (LatLngBounds) => {
+    const updateViewport = (LatLngBounds: typeof google.maps.LatLngBounds) => {
       if (coordinates.length === 1) {
         mapInstance.setCenter({ lat: coordinates[0].lat, lng: coordinates[0].lng });
         mapInstance.setZoom(18);
@@ -143,7 +143,7 @@ function HomeMap({ cars }: Props) {
             .documentElement,
         });
 
-        const contentString = infoWindowContent(id, name, rentPerDay.toString(), image);
+        const contentString = infoWindowContent(id, name, rentPerDay.toString(), image || '');
         const infoWindow = new InfoWindow({
           content: contentString,
         });

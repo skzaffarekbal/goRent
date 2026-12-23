@@ -39,12 +39,18 @@ const ListHomeCars = ({ cars, loading, pagination }: Props) => {
         </div>
       </CardHeader>
       <div className='text-sm text-muted-foreground'>
-        {cars?.map((car: ICar) => (
-          <CardItem key={car.id} car={car} />
-        ))}
+        {cars?.length ? (
+          cars.map((car: ICar) => <CardItem key={car.id} car={car} />)
+        ) : (
+          <div className='text-center my-5 border p-5 rounded-md bg-muted'>No Car Available</div>
+        )}
       </div>
-      {pagination?.totalCount > pagination?.resPerPage && (
+      {pagination?.totalCount &&
+      pagination?.resPerPage &&
+      pagination?.totalCount > pagination?.resPerPage ? (
         <CustomPagination totalCount={pagination.totalCount} resPerPage={pagination.resPerPage} />
+      ) : (
+        ''
       )}
     </>
   );

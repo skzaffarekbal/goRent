@@ -10,7 +10,7 @@ import HomeMap from './map/HomeMap';
 import LoadingSpinner from './layout/LoadingSpinner';
 
 const Home = () => {
-  const [lastError, setLastError] = useState(null);
+  const [lastError, setLastError] = useState<unknown>(null);
   const [searchParams] = useSearchParams();
   const query = searchParams.get('query');
 
@@ -65,7 +65,7 @@ const Home = () => {
       </div>
       <div className='grid auto-rows-max items-start gap-4 md:gap-8 md:col-span-4 lg:col-span-4 flex flex-col'>
         <ListHomeCars
-          cars={data?.getAllCars?.cars}
+          cars={data?.getAllCars?.cars || []}
           loading={loading}
           pagination={data?.getAllCars?.pagination}
         />
@@ -77,7 +77,7 @@ const Home = () => {
               <LoadingSpinner fullScreen={true} size={60} />
             </div>
           ) : (
-            location && <HomeMap cars={data?.getAllCars?.cars} />
+            location && <HomeMap cars={data?.getAllCars?.cars || []} />
           )}
         </div>
         {/* Google Map Component */}
