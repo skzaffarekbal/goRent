@@ -10,7 +10,7 @@
     "start": "NODE_ENV=production node dist/app.js",
     "dev": "nodemon --exec tsx app.ts",
     "seeder": "tsx seeder/seeder.ts --outDir .temp",
-    "build:server": "npm install ../shared && npm install && tsc",
+    "build:server": "npm install ../shared && npm install --include=dev && tsc",
     "build:shared": "cd .. && cd shared && npm install && npm run build",
     "build:client": "cd .. && cd client && npm install ../shared && npm install --include=dev && npm run build",
     "build": "npm run build:shared && npm run build:client && npm run build:server"
