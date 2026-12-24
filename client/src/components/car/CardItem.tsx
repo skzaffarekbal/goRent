@@ -26,6 +26,9 @@ const CardItem = ({ car }: { car: ICar }) => {
           <Link to={`/car/${car.id}`}>
             <h3 className='text-2xl font-bold dark:text-white'>{car?.name}</h3>
           </Link>
+          <div className='my-1'>
+            <Badge variant={'secondary'}>{car?.address}</Badge>
+          </div>
           <div className='mt-1 mb-3'>
             <Badge variant='outline' className='dark:text-gray-400'>
               <CircleDot className='h-2 w-2 me-1' />
