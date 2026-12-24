@@ -1,14 +1,15 @@
-import dotenv from 'dotenv';
-dotenv.config({ path: '.env' });
+import './env';
+import path from 'node:path';
 
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import { connectDB } from './config/dbConnect';
 import { startApolloServer } from './apollo/apolloServer';
 import './worker/cronWorker';
-import path from 'node:path';
 
 const app = express();
+
+console.log(process.env.NODE_ENV);
 
 app.use(
   express.json({
