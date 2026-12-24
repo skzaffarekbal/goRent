@@ -6,6 +6,7 @@ import cookieParser from 'cookie-parser';
 import { connectDB } from './config/dbConnect';
 import { startApolloServer } from './apollo/apolloServer';
 import './worker/cronWorker';
+import path from 'node:path';
 
 const app = express();
 
@@ -19,9 +20,15 @@ app.use(
 );
 app.use(cookieParser());
 
-app.get('/', (req, res) => {
-  res.send('Hello World!');
-});
+// Server Frontend
+if (process.env.NODE_ENV === 'production') {
+  // Set build folder as static folder
+  app.use(express.static(path.join(__dirname, '../../client/dist')));
+
+  app.get('/{*splat}', (req: express.Request, res: express.Response) => {
+    res.sendFile(path.join(__dirname, '../../client/dist/index.html'));
+  });
+}
 
 // const PORT = process.env.PORT || 4000;
 
