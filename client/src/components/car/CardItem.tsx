@@ -2,7 +2,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
-import { CarFront, CircleDot, MoveRight } from 'lucide-react';
+import { CarFront, Cog, Fuel, MapPin, MoveRight } from 'lucide-react';
 import type { ICar } from '@gorent/shared';
 import { StarRating } from '@/components/ui/star-rating';
 
@@ -27,18 +27,21 @@ const CardItem = ({ car }: { car: ICar }) => {
             <h3 className='text-2xl font-bold dark:text-white'>{car?.name}</h3>
           </Link>
           <div className='my-1'>
-            <Badge variant={'secondary'}>{car?.address}</Badge>
+            <Badge variant={'secondary'}>
+              <MapPin className='h-2 w-2 me-1' />
+              {car?.address}
+            </Badge>
           </div>
           <div className='mt-1 mb-3'>
             <Badge variant='outline' className='dark:text-gray-400'>
-              <CircleDot className='h-2 w-2 me-1' />
+              <CarFront className='h-2 w-2 me-1' />
               {car?.category}
             </Badge>
             <Badge variant='outline' className='ms-2 dark:text-gray-400'>
-              <CircleDot className='h-2 w-2 me-1' /> {car?.fuelType}
+              <Fuel className='h-2 w-2 me-1' /> {car?.fuelType}
             </Badge>
             <Badge variant='outline' className='ms-2 dark:text-gray-400'>
-              <CircleDot className='h-2 w-2 me-1' /> {car?.transmission}
+              <Cog className='h-2 w-2 me-1' /> {car?.transmission}
             </Badge>
           </div>
           <div className='flex items-center my-2'>
