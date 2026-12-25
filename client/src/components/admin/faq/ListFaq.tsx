@@ -136,7 +136,7 @@ function ListFaq() {
                         ))
                       ) : (
                         <TableRow>
-                          <TableCell colSpan={7} className='h-24 text-center'>
+                          <TableCell colSpan={7} className='h-24 text-center bg-muted'>
                             No FAQs Found.
                           </TableCell>
                         </TableRow>

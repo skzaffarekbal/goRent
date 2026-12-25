@@ -144,50 +144,58 @@ function ListUsers() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {users?.map((user: IUser) => (
-                        <TableRow key={user.id}>
-                          <TableCell className='w-25'>
-                            <Avatar className='h-10 w-10'>
-                              <AvatarImage src={user?.avatar?.url} />
-                              <AvatarFallback>{getUserNameInitials(user?.name)}</AvatarFallback>
-                            </Avatar>
-                          </TableCell>
-                          <TableCell className='font-medium'>{user?.name}</TableCell>
-                          <TableCell className='font-medium'>{user?.email}</TableCell>
-                          <TableCell className='font-medium'>{user?.phone}</TableCell>
-                          <TableCell className='flex flex-col space-y-1'>
-                            {user?.role?.length
-                              ? user?.role?.map((role) => (
-                                  <Badge
-                                    key={role}
-                                    variant={role === 'admin' ? 'destructive' : 'default'}
-                                  >
-                                    {role.toLocaleUpperCase()}
-                                  </Badge>
-                                ))
-                              : ''}
-                          </TableCell>
-                          <TableCell>{parseTimestampDate(user?.createdAt.toString())}</TableCell>
-                          <TableCell>
-                            {user.id === import.meta.env.VITE_ROOT_ADMIN_ID ? null : (
-                              <UserDialog updateUserData={user} refetchUsers={refetchUsers} />
-                            )}
-                            {loginUser?.id === user.id ||
-                            user.id === import.meta.env.VITE_ROOT_ADMIN_ID ? null : (
-                              <Button
-                                type='button'
-                                className='ms-2'
-                                variant='destructive'
-                                size='icon'
-                                disabled={deleteLoading}
-                                onClick={() => deleteUserHandler(user?.id)}
-                              >
-                                <Trash2 className='h-4 w-4' />
-                              </Button>
-                            )}
+                      {users?.length ? (
+                        users?.map((user: IUser) => (
+                          <TableRow key={user.id}>
+                            <TableCell className='w-25'>
+                              <Avatar className='h-10 w-10'>
+                                <AvatarImage src={user?.avatar?.url} />
+                                <AvatarFallback>{getUserNameInitials(user?.name)}</AvatarFallback>
+                              </Avatar>
+                            </TableCell>
+                            <TableCell className='font-medium'>{user?.name}</TableCell>
+                            <TableCell className='font-medium'>{user?.email}</TableCell>
+                            <TableCell className='font-medium'>{user?.phone}</TableCell>
+                            <TableCell className='flex flex-col space-y-1'>
+                              {user?.role?.length
+                                ? user?.role?.map((role) => (
+                                    <Badge
+                                      key={role}
+                                      variant={role === 'admin' ? 'destructive' : 'default'}
+                                    >
+                                      {role.toLocaleUpperCase()}
+                                    </Badge>
+                                  ))
+                                : ''}
+                            </TableCell>
+                            <TableCell>{parseTimestampDate(user?.createdAt.toString())}</TableCell>
+                            <TableCell>
+                              {user.id === import.meta.env.VITE_ROOT_ADMIN_ID ? null : (
+                                <UserDialog updateUserData={user} refetchUsers={refetchUsers} />
+                              )}
+                              {loginUser?.id === user.id ||
+                              user.id === import.meta.env.VITE_ROOT_ADMIN_ID ? null : (
+                                <Button
+                                  type='button'
+                                  className='ms-2'
+                                  variant='destructive'
+                                  size='icon'
+                                  disabled={deleteLoading}
+                                  onClick={() => deleteUserHandler(user?.id)}
+                                >
+                                  <Trash2 className='h-4 w-4' />
+                                </Button>
+                              )}
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      ) : (
+                        <TableRow>
+                          <TableCell colSpan={7} className='h-24 text-center bg-muted'>
+                            No Users Found.
                           </TableCell>
                         </TableRow>
-                      ))}
+                      )}
                     </TableBody>
                   </Table>
                 </CardContent>

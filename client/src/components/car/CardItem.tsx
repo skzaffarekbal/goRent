@@ -9,7 +9,7 @@ import { StarRating } from '@/components/ui/star-rating';
 const CardItem = ({ car }: { car: ICar }) => {
   return (
     <Card className='m-2 my-4'>
-      <div className='flex items-center dark:bg-gray-950 rounded-lg'>
+      <div className='flex items-center dark:bg-card rounded-lg'>
         <div className='w-48 h-48'>
           {car?.images[0] ? (
             <img
