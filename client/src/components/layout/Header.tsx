@@ -56,7 +56,7 @@ const Header = () => {
   };
 
   return (
-    <div className='flex items-center justify-between px-5 py-2 dark:bg-gray-950 border'>
+    <div className='flex items-center justify-between px-5 py-2 dark:bg-card border'>
       <Link to='/' className='flex items-center gap-0'>
         {/* <CarTaxiFront className='h-8 w-8' /> */}
         <img

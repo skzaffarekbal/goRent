@@ -146,68 +146,78 @@ function ListCars() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {cars?.map((car: ICar) => (
-                        <TableRow key={car.id}>
-                          <TableCell className='hidden sm:table-cell'>
-                            {car.images.length > 0 ? (
-                              <img
-                                src={car.images[0].url}
-                                alt={car.name}
-                                className='aspect-square rounded object-cover'
-                                height={100}
-                                width={100}
-                              />
-                            ) : (
-                              <img
-                                src='/go-rent-car-logo.svg'
-                                className='aspect-square rounded object-cover'
-                                height={100}
-                                width={100}
-                              />
-                            )}
-                          </TableCell>
-                          <TableCell className='font-medium flex flex-col gap-1'>
-                            <Link to={`/car/${car.id}`}>{car.name}</Link>
-                            <Badge variant={'outline'}>{car?.id}</Badge>
-                          </TableCell>
-                          <TableCell className='font-medium'>
-                            <Badge variant={'outline'}>{car?.category}</Badge>
-                          </TableCell>
-                          <TableCell>
-                            {car?.status === 'Active' ? (
-                              <Badge variant={'default'}>{car?.status}</Badge>
-                            ) : (
-                              <Badge variant={'destructive'}>{car?.status}</Badge>
-                            )}
-                          </TableCell>
-                          <TableCell className='hidden md:table-cell'>${car?.rentPerDay}</TableCell>
-                          <TableCell className='hidden md:table-cell'>
-                            {parseTimestampDate(car?.createdAt.toString())}
-                          </TableCell>
-                          <TableCell>
-                            <Link to={`/admin/cars/${car?.id}`}>
-                              <Button className='ms-2' variant='outline' size='icon'>
-                                <Pencil className='h-4 w-4' />
+                      {cars?.length ? (
+                        cars?.map((car: ICar) => (
+                          <TableRow key={car.id}>
+                            <TableCell className='hidden sm:table-cell'>
+                              {car.images.length > 0 ? (
+                                <img
+                                  src={car.images[0].url}
+                                  alt={car.name}
+                                  className='aspect-square rounded object-cover'
+                                  height={100}
+                                  width={100}
+                                />
+                              ) : (
+                                <img
+                                  src='/go-rent-car-logo.svg'
+                                  className='aspect-square rounded object-cover'
+                                  height={100}
+                                  width={100}
+                                />
+                              )}
+                            </TableCell>
+                            <TableCell className='font-medium flex flex-col gap-1'>
+                              <Link to={`/car/${car.id}`}>{car.name}</Link>
+                              <Badge variant={'outline'}>{car?.id}</Badge>
+                            </TableCell>
+                            <TableCell className='font-medium'>
+                              <Badge variant={'outline'}>{car?.category}</Badge>
+                            </TableCell>
+                            <TableCell>
+                              {car?.status === 'Active' ? (
+                                <Badge variant={'default'}>{car?.status}</Badge>
+                              ) : (
+                                <Badge variant={'destructive'}>{car?.status}</Badge>
+                              )}
+                            </TableCell>
+                            <TableCell className='hidden md:table-cell'>
+                              ${car?.rentPerDay}
+                            </TableCell>
+                            <TableCell className='hidden md:table-cell'>
+                              {parseTimestampDate(car?.createdAt.toString())}
+                            </TableCell>
+                            <TableCell>
+                              <Link to={`/admin/cars/${car?.id}`}>
+                                <Button className='ms-2' variant='outline' size='icon'>
+                                  <Pencil className='h-4 w-4' />
+                                </Button>
+                              </Link>
+                              <Link to={`/admin/coupons/${car?.id}`}>
+                                <Button className='ms-2' size='icon'>
+                                  <Tag className='h-4 w-4' />
+                                </Button>
+                              </Link>
+                              <Button
+                                type='button'
+                                className='ms-2'
+                                variant='destructive'
+                                size='icon'
+                                disabled={deleteLoading}
+                                onClick={() => deleteCarHandler(car?.id)}
+                              >
+                                <Trash2 className='h-4 w-4' />
                               </Button>
-                            </Link>
-                            <Link to={`/admin/coupons/${car?.id}`}>
-                              <Button className='ms-2' size='icon'>
-                                <Tag className='h-4 w-4' />
-                              </Button>
-                            </Link>
-                            <Button
-                              type='button'
-                              className='ms-2'
-                              variant='destructive'
-                              size='icon'
-                              disabled={deleteLoading}
-                              onClick={() => deleteCarHandler(car?.id)}
-                            >
-                              <Trash2 className='h-4 w-4' />
-                            </Button>
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      ) : (
+                        <TableRow>
+                          <TableCell colSpan={7} className='h-24 text-center bg-muted'>
+                            No Cars Found.
                           </TableCell>
                         </TableRow>
-                      ))}
+                      )}
                     </TableBody>
                   </Table>
                 </CardContent>

@@ -164,85 +164,93 @@ const MyBookings = () => {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {bookings?.map((booking: IBooking) => (
-                      <TableRow key={booking.id}>
-                        <TableCell className='hidden sm:table-cell'>
-                          <Link to={`/car/${booking.car.id}`}>
-                            {booking.car.images.length > 0 ? (
-                              <img
-                                src={booking.car.images[0].url}
-                                alt={booking.car.name}
-                                className='aspect-square rounded object-cover'
-                                height={100}
-                                width={100}
-                              />
-                            ) : (
-                              <img
-                                src='/go-rent-car-logo.svg'
-                                className='aspect-square rounded object-cover'
-                                height={100}
-                                width={100}
-                              />
-                            )}
-                          </Link>
-                        </TableCell>
-                        <TableCell className='font-medium'>
-                          <Link to={`/car/${booking.car.id}`}>{booking.car.name}</Link>
-                          <span className='text-sm font-thin text-muted-foreground block'>
-                            {formatDate(booking?.startDate, 'MMM dd, yyyy')} to{' '}
-                            {formatDate(booking?.endDate, 'MMM dd, yyyy')}
-                          </span>
-                        </TableCell>
-                        <TableCell className='font-medium'>
-                          <Link to={`/booking/${booking.id}/payment_method`}>#{booking.id}</Link>
-                          <span className='text-sm font-thin text-muted-foreground block'>
-                            {parseTimestampDate(booking?.createdAt.toString())}
-                          </span>
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant={'outline'}>
-                            {booking.paymentInfo.status === 'paid' ? (
-                              <BanknoteCheck />
-                            ) : booking.paymentInfo.status === 'pending' ? (
-                              <Hourglass />
-                            ) : (
-                              <BanknoteX />
-                            )}{' '}
-                            {booking.paymentInfo.status === 'paid'
-                              ? 'Paid'
-                              : booking.paymentInfo.status === 'pending'
-                                ? 'Pending'
-                                : 'Canceled'}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className='hidden md:table-cell'>
-                          ${booking?.amount?.total?.toFixed(2)}
-                        </TableCell>
-                        <TableCell>
-                          {booking?.paymentInfo?.status == 'pending' && (
-                            <Link to={`/booking/${booking.id}/payment_method`}>
-                              <Button>
-                                <CreditCard className='mr-2 h-4 w-4' /> Pay
-                              </Button>
-                            </Link>
-                          )}
-                          {booking?.paymentInfo?.status == 'paid' && (
-                            <Link to={`/booking/invoice/${booking?.id}`}>
-                              <Button className=''>
-                                <ReceiptText className='mr-2 h-4 w-4' /> Invoice
-                              </Button>
-                            </Link>
-                          )}
-                          {booking?.paymentInfo?.status == 'cancelled' && (
+                    {bookings?.length ? (
+                      bookings?.map((booking: IBooking) => (
+                        <TableRow key={booking.id}>
+                          <TableCell className='hidden sm:table-cell'>
                             <Link to={`/car/${booking.car.id}`}>
-                              <Button>
-                                <Car className='mr-2 h-4 w-4' /> Rebook
-                              </Button>
+                              {booking.car.images.length > 0 ? (
+                                <img
+                                  src={booking.car.images[0].url}
+                                  alt={booking.car.name}
+                                  className='aspect-square rounded object-cover'
+                                  height={100}
+                                  width={100}
+                                />
+                              ) : (
+                                <img
+                                  src='/go-rent-car-logo.svg'
+                                  className='aspect-square rounded object-cover'
+                                  height={100}
+                                  width={100}
+                                />
+                              )}
                             </Link>
-                          )}
+                          </TableCell>
+                          <TableCell className='font-medium'>
+                            <Link to={`/car/${booking.car.id}`}>{booking.car.name}</Link>
+                            <span className='text-sm font-thin text-muted-foreground block'>
+                              {formatDate(booking?.startDate, 'MMM dd, yyyy')} to{' '}
+                              {formatDate(booking?.endDate, 'MMM dd, yyyy')}
+                            </span>
+                          </TableCell>
+                          <TableCell className='font-medium'>
+                            <Link to={`/booking/${booking.id}/payment_method`}>#{booking.id}</Link>
+                            <span className='text-sm font-thin text-muted-foreground block'>
+                              {parseTimestampDate(booking?.createdAt.toString())}
+                            </span>
+                          </TableCell>
+                          <TableCell>
+                            <Badge variant={'outline'}>
+                              {booking.paymentInfo.status === 'paid' ? (
+                                <BanknoteCheck />
+                              ) : booking.paymentInfo.status === 'pending' ? (
+                                <Hourglass />
+                              ) : (
+                                <BanknoteX />
+                              )}{' '}
+                              {booking.paymentInfo.status === 'paid'
+                                ? 'Paid'
+                                : booking.paymentInfo.status === 'pending'
+                                  ? 'Pending'
+                                  : 'Canceled'}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className='hidden md:table-cell'>
+                            ${booking?.amount?.total?.toFixed(2)}
+                          </TableCell>
+                          <TableCell>
+                            {booking?.paymentInfo?.status == 'pending' && (
+                              <Link to={`/booking/${booking.id}/payment_method`}>
+                                <Button>
+                                  <CreditCard className='mr-2 h-4 w-4' /> Pay
+                                </Button>
+                              </Link>
+                            )}
+                            {booking?.paymentInfo?.status == 'paid' && (
+                              <Link to={`/booking/invoice/${booking?.id}`}>
+                                <Button className=''>
+                                  <ReceiptText className='mr-2 h-4 w-4' /> Invoice
+                                </Button>
+                              </Link>
+                            )}
+                            {booking?.paymentInfo?.status == 'cancelled' && (
+                              <Link to={`/car/${booking.car.id}`}>
+                                <Button>
+                                  <Car className='mr-2 h-4 w-4' /> Rebook
+                                </Button>
+                              </Link>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    ) : (
+                      <TableRow>
+                        <TableCell colSpan={6} className='h-24 text-center bg-muted'>
+                          No Bookings Found.
                         </TableCell>
                       </TableRow>
-                    ))}
+                    )}
                   </TableBody>
                 </Table>
               </CardContent>

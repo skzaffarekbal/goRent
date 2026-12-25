@@ -241,7 +241,10 @@ function ListCoupon() {
                         ))
                       ) : (
                         <TableRow>
-                          <TableCell colSpan={params.id ? 7 : 9} className='h-24 text-center'>
+                          <TableCell
+                            colSpan={params.id ? 7 : 9}
+                            className='h-24 text-center bg-muted'
+                          >
                             No Coupons Found.
                           </TableCell>
                         </TableRow>

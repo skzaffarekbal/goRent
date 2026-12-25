@@ -143,62 +143,72 @@ function ListBookings() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {bookings?.map((booking: IBooking) => (
-                        <TableRow key={booking.id}>
-                          <TableCell className=''>
-                            <Badge variant={'outline'}>{booking?.id}</Badge>
-                          </TableCell>
-                          <TableCell className='font-medium'>{booking?.car?.name}</TableCell>
-                          <TableCell className='font-medium'>
-                            <Badge
-                              variant={
-                                booking?.paymentInfo?.status === 'cancelled'
-                                  ? 'destructive'
-                                  : booking?.paymentInfo?.status === 'pending'
-                                    ? 'secondary'
-                                    : 'default'
-                              }
-                            >
-                              {booking?.paymentInfo?.status}
-                            </Badge>
-                          </TableCell>
-                          <TableCell>${booking?.amount?.total}</TableCell>
-                          <TableCell className='flex gap-2 min-w-50'>
-                            <Avatar className='h-10 w-10'>
-                              <AvatarImage src={booking?.user?.avatar?.url} />
-                              <AvatarFallback>
-                                {getUserNameInitials(booking?.user?.name)}
-                              </AvatarFallback>
-                            </Avatar>
-                            <div className='flex flex-col items-start'>
-                              <span className='truncate max-w-30'>{booking?.user?.name}</span>
-                              <span className='truncate max-w-30`'>{booking?.user?.email}</span>
-                            </div>
-                          </TableCell>
-                          <TableCell>{parseTimestampDate(booking?.createdAt.toString())}</TableCell>
-                          <TableCell>
-                            <BookingDialog
-                              updateBookingData={booking}
-                              refetchBookings={refetchBookings}
-                            />
-                            <Link to={`/booking/invoice/${booking?.id}`}>
-                              <Button className='ms-2' variant='default' size='icon'>
-                                <Receipt className='h-4 w-4' />
+                      {bookings?.length ? (
+                        bookings.map((booking: IBooking) => (
+                          <TableRow key={booking.id}>
+                            <TableCell className=''>
+                              <Badge variant={'outline'}>{booking?.id}</Badge>
+                            </TableCell>
+                            <TableCell className='font-medium'>{booking?.car?.name}</TableCell>
+                            <TableCell className='font-medium'>
+                              <Badge
+                                variant={
+                                  booking?.paymentInfo?.status === 'cancelled'
+                                    ? 'destructive'
+                                    : booking?.paymentInfo?.status === 'pending'
+                                      ? 'secondary'
+                                      : 'default'
+                                }
+                              >
+                                {booking?.paymentInfo?.status}
+                              </Badge>
+                            </TableCell>
+                            <TableCell>${booking?.amount?.total}</TableCell>
+                            <TableCell className='flex gap-2 min-w-50'>
+                              <Avatar className='h-10 w-10'>
+                                <AvatarImage src={booking?.user?.avatar?.url} />
+                                <AvatarFallback>
+                                  {getUserNameInitials(booking?.user?.name)}
+                                </AvatarFallback>
+                              </Avatar>
+                              <div className='flex flex-col items-start'>
+                                <span className='truncate max-w-30'>{booking?.user?.name}</span>
+                                <span className='truncate max-w-30`'>{booking?.user?.email}</span>
+                              </div>
+                            </TableCell>
+                            <TableCell>
+                              {parseTimestampDate(booking?.createdAt.toString())}
+                            </TableCell>
+                            <TableCell>
+                              <BookingDialog
+                                updateBookingData={booking}
+                                refetchBookings={refetchBookings}
+                              />
+                              <Link to={`/booking/invoice/${booking?.id}`}>
+                                <Button className='ms-2' variant='default' size='icon'>
+                                  <Receipt className='h-4 w-4' />
+                                </Button>
+                              </Link>
+                              <Button
+                                type='button'
+                                className='ms-2'
+                                variant='destructive'
+                                size='icon'
+                                disabled={deleteLoading}
+                                onClick={() => deleteBookingHandler(booking?.id)}
+                              >
+                                <Trash2 className='h-4 w-4' />
                               </Button>
-                            </Link>
-                            <Button
-                              type='button'
-                              className='ms-2'
-                              variant='destructive'
-                              size='icon'
-                              disabled={deleteLoading}
-                              onClick={() => deleteBookingHandler(booking?.id)}
-                            >
-                              <Trash2 className='h-4 w-4' />
-                            </Button>
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      ) : (
+                        <TableRow>
+                          <TableCell colSpan={7} className='h-24 text-center bg-muted'>
+                            No Bookings Found.
                           </TableCell>
                         </TableRow>
-                      ))}
+                      )}
                     </TableBody>
                   </Table>
                 </CardContent>

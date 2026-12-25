@@ -145,78 +145,88 @@ function ListReview() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {reviews?.map((review: IReview) => (
-                        <TableRow key={review.id}>
-                          <TableCell className=''>
-                            <Badge variant={'outline'}>{review?.id}</Badge>
-                          </TableCell>
-                          <TableCell className='font-medium'>
-                            <div
-                              className={`text-base text-center font-bold p-1 border rounded-lg ${getRatingBadgeClass(
-                                review?.rating,
-                              )}`}
-                            >
-                              {review?.rating ? Number(review.rating).toFixed(1) : 'N/A'}
-                            </div>
-                          </TableCell>
-                          <TableCell className=''>
-                            <div className='text-muted-foreground text-wrap w-80 pr-2 max-h-12 overflow-scroll'>
-                              {review?.comment}
-                            </div>
-                          </TableCell>
-                          <TableCell className='font-medium'>
-                            {review.car.images.length > 0 ? (
-                              <img
-                                src={review.car.images[0].url}
-                                alt={review.car.name}
-                                className='aspect-square rounded object-cover'
-                                height={100}
-                                width={100}
-                              />
-                            ) : (
-                              <img
-                                src='/go-rent-car-logo.svg'
-                                className='aspect-square rounded object-cover'
-                                height={100}
-                                width={100}
-                              />
-                            )}
-                          </TableCell>
-                          <TableCell className='font-medium'>
-                            <div className='flex flex-col gap-1'>
-                              <span className='truncate max-w-30'>{review?.car?.name}</span>
-                              <Badge variant={'outline'}>{review?.car?.id}</Badge>
-                            </div>
-                          </TableCell>
-                          <TableCell className='min-w-50'>
-                            <div className='flex gap-2'>
-                              <Avatar className='h-10 w-10'>
-                                <AvatarImage src={review?.user?.avatar?.url} />
-                                <AvatarFallback>
-                                  {getUserNameInitials(review?.user?.name)}
-                                </AvatarFallback>
-                              </Avatar>
-                              <div className='flex flex-col items-start'>
-                                <span className='truncate max-w-30'>{review?.user?.name}</span>
-                                <span className='truncate max-w-30`'>{review?.user?.email}</span>
+                      {reviews?.length ? (
+                        reviews?.map((review: IReview) => (
+                          <TableRow key={review.id}>
+                            <TableCell className=''>
+                              <Badge variant={'outline'}>{review?.id}</Badge>
+                            </TableCell>
+                            <TableCell className='font-medium'>
+                              <div
+                                className={`text-base text-center font-bold p-1 border rounded-lg ${getRatingBadgeClass(
+                                  review?.rating,
+                                )}`}
+                              >
+                                {review?.rating ? Number(review.rating).toFixed(1) : 'N/A'}
                               </div>
-                            </div>
-                          </TableCell>
-                          <TableCell>{parseTimestampDate(review?.createdAt.toString())}</TableCell>
-                          <TableCell>
-                            <Button
-                              type='button'
-                              className='ms-2'
-                              variant='destructive'
-                              size='icon'
-                              disabled={deleteLoading}
-                              onClick={() => deleteReviewHandler(review?.id)}
-                            >
-                              <Trash2 className='h-4 w-4' />
-                            </Button>
+                            </TableCell>
+                            <TableCell className=''>
+                              <div className='text-muted-foreground text-wrap w-80 pr-2 max-h-12 overflow-scroll'>
+                                {review?.comment}
+                              </div>
+                            </TableCell>
+                            <TableCell className='font-medium'>
+                              {review.car.images.length > 0 ? (
+                                <img
+                                  src={review.car.images[0].url}
+                                  alt={review.car.name}
+                                  className='aspect-square rounded object-cover'
+                                  height={100}
+                                  width={100}
+                                />
+                              ) : (
+                                <img
+                                  src='/go-rent-car-logo.svg'
+                                  className='aspect-square rounded object-cover'
+                                  height={100}
+                                  width={100}
+                                />
+                              )}
+                            </TableCell>
+                            <TableCell className='font-medium'>
+                              <div className='flex flex-col gap-1'>
+                                <span className='truncate max-w-30'>{review?.car?.name}</span>
+                                <Badge variant={'outline'}>{review?.car?.id}</Badge>
+                              </div>
+                            </TableCell>
+                            <TableCell className='min-w-50'>
+                              <div className='flex gap-2'>
+                                <Avatar className='h-10 w-10'>
+                                  <AvatarImage src={review?.user?.avatar?.url} />
+                                  <AvatarFallback>
+                                    {getUserNameInitials(review?.user?.name)}
+                                  </AvatarFallback>
+                                </Avatar>
+                                <div className='flex flex-col items-start'>
+                                  <span className='truncate max-w-30'>{review?.user?.name}</span>
+                                  <span className='truncate max-w-30`'>{review?.user?.email}</span>
+                                </div>
+                              </div>
+                            </TableCell>
+                            <TableCell>
+                              {parseTimestampDate(review?.createdAt.toString())}
+                            </TableCell>
+                            <TableCell>
+                              <Button
+                                type='button'
+                                className='ms-2'
+                                variant='destructive'
+                                size='icon'
+                                disabled={deleteLoading}
+                                onClick={() => deleteReviewHandler(review?.id)}
+                              >
+                                <Trash2 className='h-4 w-4' />
+                              </Button>
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      ) : (
+                        <TableRow>
+                          <TableCell colSpan={8} className='h-24 text-center bg-muted'>
+                            No Reviews Found.
                           </TableCell>
                         </TableRow>
-                      ))}
+                      )}
                     </TableBody>
                   </Table>
                 </CardContent>
