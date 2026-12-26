@@ -10,12 +10,12 @@ const CardItem = ({ car }: { car: ICar }) => {
   return (
     <Card className='m-2 my-4'>
       <div className='flex items-center dark:bg-card rounded-lg'>
-        <div className='w-48 h-48'>
+        <div className='w-48 h-48 ml-4'>
           {car?.images[0] ? (
             <img
               src={car?.images[0].url}
               alt={'Car thumbnail'}
-              className='h-full w-full object-cover'
+              className='h-full w-full object-cover rounded-md'
               fetchPriority='low'
             />
           ) : (
