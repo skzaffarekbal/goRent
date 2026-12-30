@@ -39,7 +39,7 @@ GoRent is a full-stack car rental platform built with React, TypeScript, GraphQL
 - **Framework & Build:** React 19, TypeScript, Vite 8
 - **Styling & UI:** Tailwind CSS v4, shadcn/ui, Radix UI, Lucide React, Sonner
 - **State & Data Fetching:** Apollo Client v4 (`@apollo/client`, `graphql-ws` for subscriptions)
-- **Routing & Forms:** React Router v7, React Hook Form, Zod
+- **Routing & Forms:** React Router v7, React Hook Form, Zod (Form Validation)
 - **Charts & PDF:** Recharts, `jspdf`, `html2canvas-pro`
 
 ### Backend
@@ -104,6 +104,7 @@ goRent/
 - **Booking & Coupons:** Date-range picker with booked-date blocking, coupon code validation & discount calculation, and Stripe Checkout integration.
 - **User Account:** Registration, login, profile & avatar management, forgot/reset password via email, and booking history with downloadable PDF invoices (`Invoice`).
 - **Admin Panel:** Protected routes for managing cars (create, update, delete, image uploads), bookings, users, reviews, FAQs, coupons, and viewing sales analytics (`Dashboard` with `Recharts`) plus real-time `newBookingAlert` toast notifications via GraphQL Subscriptions.
+- **Form Validation:** Type-safe form handling and schema validation across auth, car management, FAQs, coupons, and reviews powered by **React Hook Form** and **Zod** (`client/src/zod-schemas/`).
 
 ---
 
